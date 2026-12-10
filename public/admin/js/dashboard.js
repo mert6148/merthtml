@@ -1,4 +1,15 @@
 document.addEventListener('DOMContentLoaded', function() {
+    fetch('../../auth/session.php', {credentials: 'same-origin'})
+        .then(response => response.ok ? response.json() : Promise.reject())
+        .then(session => {
+            if (!session.authenticated || session.user.role !== 'admin') {
+                window.location.replace('../../public/auth/login.html');
+                return;
+            }
+            loadAdminData(session.csrf_token);
+        })
+        .catch(() => window.location.replace('../../public/auth/login.html'));
+
     // Sidebar Toggle
     const sidebarCollapse = document.getElementById('sidebarCollapse');
     const sidebar = document.getElementById('sidebar');
@@ -7,6 +18,19 @@ document.addEventListener('DOMContentLoaded', function() {
         sidebarCollapse.addEventListener('click', () => {
             sidebar.classList.toggle('collapsed');
         });
+
+        async function loadAdminData(csrfToken) {
+            const [statsResponse, usersResponse] = await Promise.all([
+                fetch('../../auth/api.php?action=stats', {credentials: 'same-origin'}),
+                fetch('../../auth/api.php?action=users', {credentials: 'same-origin'})
+            ]);
+            if (!statsResponse.ok || !usersResponse.ok) return;
+            const stats = await statsResponse.json();
+            const data = await usersResponse.json();
+            document.querySelectorAll('[data-admin-stat]').forEach(element => {
+                element.textContent = stats[element.dataset.adminStat];
+            });
+        }
     }
 
     // Sales Chart

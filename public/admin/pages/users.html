@@ -119,15 +119,15 @@
                     <form id="addUserForm">
                         <div class="mb-3">
                             <label class="form-label">Full Name</label>
-                            <input type="text" class="form-control" required>
+                            <input type="text" name="fullname" class="form-control" minlength="3" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Email</label>
-                            <input type="email" class="form-control" required>
+                            <input type="email" name="email" class="form-control" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Role</label>
-                            <select class="form-select">
+                            <select class="form-select" name="role">
                                 <option value="user">User</option>
                                 <option value="admin">Admin</option>
                                 <option value="editor">Editor</option>
@@ -137,7 +137,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary">Add User</button>
+                    <button type="submit" form="addUserForm" class="btn btn-primary">Add User</button>
                 </div>
             </div>
         </div>
