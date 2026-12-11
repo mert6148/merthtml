@@ -1,4 +1,13 @@
 document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('[data-site-toggle]').forEach(button => {
+        const target = document.querySelector(button.dataset.siteToggle);
+        if (!target) return;
+        button.addEventListener('click', () => {
+            const expanded = target.classList.toggle('show');
+            button.setAttribute('aria-expanded', String(expanded));
+        });
+    });
+
     const loginForm = document.getElementById('loginForm');
     if (loginForm) loginForm.addEventListener('submit', handleLogin);
     const registerForm = document.getElementById('registerForm');

@@ -1,3 +1,7 @@
+:root {
+  color-scheme: light;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -13,6 +17,23 @@ body {
   font-family: "Aptos", "Segoe UI", system-ui, sans-serif;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+}
+
+a.btn.btn-success {
+  border-color: #28735d;
+  background-color: #28735d;
+  color: #fff;
+}
+a.btn.btn-success:hover,
+a.btn.btn-success:focus-visible {
+  border-color: #1d5948;
+  background-color: #1d5948;
+  color: #fff;
+}
+
+.text-bg-success {
+  background-color: #28735d !important;
+  color: #fff !important;
 }
 
 a {

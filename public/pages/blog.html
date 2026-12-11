@@ -1,1 +1,162 @@
-<link rel="stylesheet" href="../css/site.css">
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tasarım, teknoloji ve dijital iş dünyası üzerine Nexa ekibinden fikirler ve pratik rehberler.">
+    <meta name="theme-color" content="#f6f7f2">
+    <title>Fikirler & Notlar | Nexa Blog</title>
+    <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/site.css">
+    <link rel="stylesheet" href="../css/blog.css">
+    <script src="../js/blog.js" defer></script>
+</head>
+<body class="blog-site">
+    <header class="blog-header">
+        <nav class="blog-nav" aria-label="Ana navigasyon">
+            <a class="blog-brand" href="../index.html" aria-label="Nexa ana sayfa">
+                <span class="blog-brand-mark">n.</span>
+                <span>Nexa<span class="blog-brand-light">/journal</span></span>
+            </a>
+            <div class="blog-nav-links">
+                <a href="../index.html">Ana sayfa</a>
+                <a href="about.html">Hakkımızda</a>
+                <a href="reference.html">Projeler</a>
+                <a href="blog.html" aria-current="page">Yazılar</a>
+                <a href="contact.html">İletişim</a>
+            </div>
+            <a class="blog-nav-cta" href="contact.html">Birlikte çalışalım <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main class="blog-main">
+        <section class="blog-intro" aria-labelledby="blog-title">
+            <div class="blog-kicker"><span class="blog-kicker-dot"></span> Nexa ekibinden fikirler</div>
+            <h1 id="blog-title">Merak ettiklerimiz,<br><em>paylaştıklarımız.</em></h1>
+            <div class="blog-intro-bottom">
+                <p>Tasarım, teknoloji ve dijital iş dünyasına dair notlar.<br>İşinize yarayan fikirleri, süzgeçten geçirip burada biriktiriyoruz.</p>
+                <a href="#yazilar" class="blog-scroll-link">Yazıları keşfet <span aria-hidden="true">↓</span></a>
+            </div>
+        </section>
+
+        <section class="blog-featured" aria-labelledby="featured-title">
+            <div class="blog-featured-art" role="img" aria-label="Tasarım sistemi temalı soyut yeşil ve krem illüstrasyon">
+                <div class="art-window">
+                    <div class="art-window-bar"><i></i><i></i><i></i><span>nexa / design system</span></div>
+                    <div class="art-layout">
+                        <div class="art-sidebar"><b></b><i></i><i></i><i></i><i></i></div>
+                        <div class="art-board">
+                            <span class="art-label">COMPONENTS / 024</span>
+                            <div class="art-heading"></div>
+                            <div class="art-palette"><i></i><i></i><i></i><i></i></div>
+                            <div class="art-controls"><b></b><b></b></div>
+                            <div class="art-note">Good design<br>grows together.</div>
+                        </div>
+                    </div>
+                </div>
+                <span class="art-stamp">N° 01<br>FIELD NOTES</span>
+            </div>
+            <div class="blog-featured-copy">
+                <div class="blog-featured-meta"><span class="blog-tag">Öne çıkan</span><span>Ürün tasarımı</span></div>
+                <h2 id="featured-title">İyi bir tasarım sistemi, yalnızca güzel görünen bir arayüz değildir</h2>
+                <p>Tutarlı dijital deneyimlerin arkasındaki görünmez yapı: ortak kararlar, tekrar kullanılabilir parçalar ve ekipçe paylaşılan bir dil.</p>
+                <div class="blog-byline">
+                    <span class="blog-avatar">ED</span>
+                    <span><strong>Elif Demir</strong><small>12 Haziran 2025 · 8 dk okuma</small></span>
+                    <button class="blog-read-button" type="button" data-preview-title="İyi bir tasarım sistemi, yalnızca güzel görünen bir arayüz değildir" data-preview-category="Ürün tasarımı" data-preview-time="8 dk okuma" data-preview-text="Tasarım sistemi, renk paletinden ve bileşen kütüphanesinden daha fazlasıdır. Ekiplerin ortak karar alma biçimini görünür kılar. İyi tanımlanmış ilkeler tekrar eden işleri azaltır, ürün büyürken deneyimi tutarlı tutar ve tasarım ile geliştirme arasındaki iletişimi güçlendirir. Başlamak için önce en sık kullanılan akışları belirleyin; gerçek kullanımda karşılığı olan bileşenleri belgeleyin ve sistemi ürün ekibinin günlük işinin parçası haline getirin.">Yazıyı oku <span aria-hidden="true">↗</span></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="blog-list-section" id="yazilar" aria-labelledby="articles-title">
+            <div class="blog-section-heading">
+                <div>
+                    <span class="blog-overline">Kütüphane</span>
+                    <h2 id="articles-title">Son yazılar</h2>
+                </div>
+                <p id="blog-result-count" aria-live="polite">Yazılar yükleniyor...</p>
+            </div>
+
+            <div class="blog-toolbar">
+                <div class="blog-filters" role="group" aria-label="Yazıları kategoriye göre filtrele">
+                    <button class="blog-filter is-active" type="button" data-filter="all" aria-pressed="true">Tümü</button>
+                    <button class="blog-filter" type="button" data-filter="tasarim" aria-pressed="false">Tasarım</button>
+                    <button class="blog-filter" type="button" data-filter="teknoloji" aria-pressed="false">Teknoloji</button>
+                    <button class="blog-filter" type="button" data-filter="strateji" aria-pressed="false">Strateji</button>
+                </div>
+                <label class="blog-search">
+                    <span class="sr-only">Yazılarda ara</span>
+                    <span aria-hidden="true">⌕</span>
+                    <input id="blog-search" type="search" placeholder="Bir konu ara..." autocomplete="off">
+                    <kbd>/</kbd>
+                </label>
+            </div>
+
+            <div class="blog-grid" id="blog-grid">
+                <article class="blog-card" data-article data-category="tasarim" data-title="Dijital ürünlerde tasarım sistemi kurmaya nereden başlanır">
+                    <button class="blog-card-cover cover-layers" type="button" aria-label="Dijital ürünlerde tasarım sistemi kurmaya nereden başlanır yazısını önizle" data-preview-title="Dijital ürünlerde tasarım sistemi kurmaya nereden başlanır?" data-preview-category="Tasarım" data-preview-time="6 dk okuma" data-preview-text="Tasarım sistemini kurmaya araç seçerek değil, ekipte tekrar eden sorunları fark ederek başlayın. En çok kullanılan ekranları ve bileşenleri belirleyin; ortak isimlendirme, erişilebilirlik ve durum kurallarını netleştirin. Küçük ama yaşayan bir kütüphane, kapsamlı fakat güncellenmeyen bir dokümantasyondan daha değerlidir."><span class="cover-index">N. 02</span><span class="cover-shape"></span><span class="cover-caption">DESIGN<br>AS A SYSTEM</span></button>
+                    <div class="blog-card-content"><div class="blog-card-meta"><span>Tasarım</span><span>6 dk</span></div><h3><button type="button" class="blog-title-button" data-preview-title="Dijital ürünlerde tasarım sistemi kurmaya nereden başlanır?" data-preview-category="Tasarım" data-preview-time="6 dk okuma" data-preview-text="Tasarım sistemini kurmaya araç seçerek değil, ekipte tekrar eden sorunları fark ederek başlayın. En çok kullanılan ekranları ve bileşenleri belirleyin; ortak isimlendirme, erişilebilirlik ve durum kurallarını netleştirin. Küçük ama yaşayan bir kütüphane, kapsamlı fakat güncellenmeyen bir dokümantasyondan daha değerlidir.">Dijital ürünlerde tasarım sistemi kurmaya nereden başlanır?</button></h3><p>Ölçeklenen ürünlerde ortak bir dil kurmanın pratik adımları.</p><button class="blog-card-link" type="button" data-preview-title="Dijital ürünlerde tasarım sistemi kurmaya nereden başlanır?" data-preview-category="Tasarım" data-preview-time="6 dk okuma" data-preview-text="Tasarım sistemini kurmaya araç seçerek değil, ekipte tekrar eden sorunları fark ederek başlayın. En çok kullanılan ekranları ve bileşenleri belirleyin; ortak isimlendirme, erişilebilirlik ve durum kurallarını netleştirin. Küçük ama yaşayan bir kütüphane, kapsamlı fakat güncellenmeyen bir dokümantasyondan daha değerlidir.">Yazıyı oku <span aria-hidden="true">↗</span></button></div>
+                </article>
+
+                <article class="blog-card" data-article data-category="teknoloji" data-title="Hızlı web siteleri için küçük ama etkili iyileştirmeler">
+                    <button class="blog-card-cover cover-orbit" type="button" aria-label="Hızlı web siteleri için küçük ama etkili iyileştirmeler yazısını önizle" data-preview-title="Hızlı web siteleri için küçük ama etkili iyileştirmeler" data-preview-category="Teknoloji" data-preview-time="5 dk okuma" data-preview-text="Performans iyileştirmesi büyük bir yeniden yazımla başlamak zorunda değil. Görsel boyutlarını doğru sunmak, kullanılmayan JavaScript'i azaltmak, yazı tiplerini sınırlamak ve kritik içeriği erken yüklemek çoğu sitede hissedilir fark yaratır. Gerçek kullanıcı verileriyle ölçün ve her değişikliği tekrar test edin."><span class="cover-index">N. 03</span><span class="orbit-ring"></span><span class="orbit-core"></span><span class="cover-caption">LESS WAIT.<br>MORE FLOW.</span></button>
+                    <div class="blog-card-content"><div class="blog-card-meta"><span>Teknoloji</span><span>5 dk</span></div><h3><button type="button" class="blog-title-button" data-preview-title="Hızlı web siteleri için küçük ama etkili iyileştirmeler" data-preview-category="Teknoloji" data-preview-time="5 dk okuma" data-preview-text="Performans iyileştirmesi büyük bir yeniden yazımla başlamak zorunda değil. Görsel boyutlarını doğru sunmak, kullanılmayan JavaScript'i azaltmak, yazı tiplerini sınırlamak ve kritik içeriği erken yüklemek çoğu sitede hissedilir fark yaratır. Gerçek kullanıcı verileriyle ölçün ve her değişikliği tekrar test edin.">Hızlı web siteleri için küçük ama etkili iyileştirmeler</button></h3><p>Yükleme deneyimini iyileştiren, uygulanabilir performans notları.</p><button class="blog-card-link" type="button" data-preview-title="Hızlı web siteleri için küçük ama etkili iyileştirmeler" data-preview-category="Teknoloji" data-preview-time="5 dk okuma" data-preview-text="Performans iyileştirmesi büyük bir yeniden yazımla başlamak zorunda değil. Görsel boyutlarını doğru sunmak, kullanılmayan JavaScript'i azaltmak, yazı tiplerini sınırlamak ve kritik içeriği erken yüklemek çoğu sitede hissedilir fark yaratır. Gerçek kullanıcı verileriyle ölçün ve her değişikliği tekrar test edin.">Yazıyı oku <span aria-hidden="true">↗</span></button></div>
+                </article>
+
+                <article class="blog-card" data-article data-category="strateji" data-title="Yeni bir dijital projeye başlamadan önce sorulacak beş soru">
+                    <button class="blog-card-cover cover-notes" type="button" aria-label="Yeni bir dijital projeye başlamadan önce sorulacak beş soru yazısını önizle" data-preview-title="Yeni bir dijital projeye başlamadan önce sorulacak beş soru" data-preview-category="Strateji" data-preview-time="4 dk okuma" data-preview-text="Bir projeye başlamadan önce kimin problemini çözdüğünüzü, başarıyı nasıl ölçeceğinizi, ilk sürümde nelerin gerekli olduğunu, hangi varsayımları test edeceğinizi ve kararları kimin vereceğini netleştirin. Bu sorular projenin kapsamını küçültürken etkisini büyütebilir."><span class="cover-index">N. 04</span><span class="note-sheet"><i></i><i></i><i></i><b>?</b></span><span class="cover-caption">START WITH<br>THE RIGHT Q.</span></button>
+                    <div class="blog-card-content"><div class="blog-card-meta"><span>Strateji</span><span>4 dk</span></div><h3><button type="button" class="blog-title-button" data-preview-title="Yeni bir dijital projeye başlamadan önce sorulacak beş soru" data-preview-category="Strateji" data-preview-time="4 dk okuma" data-preview-text="Bir projeye başlamadan önce kimin problemini çözdüğünüzü, başarıyı nasıl ölçeceğinizi, ilk sürümde nelerin gerekli olduğunu, hangi varsayımları test edeceğinizi ve kararları kimin vereceğini netleştirin. Bu sorular projenin kapsamını küçültürken etkisini büyütebilir.">Yeni bir dijital projeye başlamadan önce sorulacak beş soru</button></h3><p>İyi proje kararları için başlangıçta netleştirilmesi gerekenler.</p><button class="blog-card-link" type="button" data-preview-title="Yeni bir dijital projeye başlamadan önce sorulacak beş soru" data-preview-category="Strateji" data-preview-time="4 dk okuma" data-preview-text="Bir projeye başlamadan önce kimin problemini çözdüğünüzü, başarıyı nasıl ölçeceğinizi, ilk sürümde nelerin gerekli olduğunu, hangi varsayımları test edeceğinizi ve kararları kimin vereceğini netleştirin. Bu sorular projenin kapsamını küçültürken etkisini büyütebilir.">Yazıyı oku <span aria-hidden="true">↗</span></button></div>
+                </article>
+
+                <article class="blog-card" data-article data-category="tasarim" data-title="Erişilebilirlik küçük kararlarla başlar">
+                    <button class="blog-card-cover cover-type" type="button" aria-label="Erişilebilirlik küçük kararlarla başlar yazısını önizle" data-preview-title="Erişilebilirlik küçük kararlarla başlar" data-preview-category="Tasarım" data-preview-time="7 dk okuma" data-preview-text="Erişilebilirlik sonradan eklenen bir kontrol listesi değil, tasarım kararlarının parçasıdır. Renk kontrastı, klavye ile kullanım, anlaşılır etiketler ve hareket azaltma tercihleri daha fazla kişinin ürünü rahatça kullanmasını sağlar. Küçük kontrolleri prototip aşamasında yapmak düzeltmeyi kolaylaştırır."><span class="cover-index">N. 05</span><span class="type-big">Aa</span><span class="type-small">DESIGN FOR<br>EVERYONE</span></button>
+                    <div class="blog-card-content"><div class="blog-card-meta"><span>Tasarım</span><span>7 dk</span></div><h3><button type="button" class="blog-title-button" data-preview-title="Erişilebilirlik küçük kararlarla başlar" data-preview-category="Tasarım" data-preview-time="7 dk okuma" data-preview-text="Erişilebilirlik sonradan eklenen bir kontrol listesi değil, tasarım kararlarının parçasıdır. Renk kontrastı, klavye ile kullanım, anlaşılır etiketler ve hareket azaltma tercihleri daha fazla kişinin ürünü rahatça kullanmasını sağlar. Küçük kontrolleri prototip aşamasında yapmak düzeltmeyi kolaylaştırır.">Erişilebilirlik küçük kararlarla başlar</button></h3><p>Daha kapsayıcı arayüzler için tasarım sırasında yapabileceklerimiz.</p><button class="blog-card-link" type="button" data-preview-title="Erişilebilirlik küçük kararlarla başlar" data-preview-category="Tasarım" data-preview-time="7 dk okuma" data-preview-text="Erişilebilirlik sonradan eklenen bir kontrol listesi değil, tasarım kararlarının parçasıdır. Renk kontrastı, klavye ile kullanım, anlaşılır etiketler ve hareket azaltma tercihleri daha fazla kişinin ürünü rahatça kullanmasını sağlar. Küçük kontrolleri prototip aşamasında yapmak düzeltmeyi kolaylaştırır.">Yazıyı oku <span aria-hidden="true">↗</span></button></div>
+                </article>
+
+                <article class="blog-card" data-article data-category="teknoloji" data-title="Tasarım ve yazılım ekipleri arasında daha iyi iş birliği">
+                    <button class="blog-card-cover cover-grid" type="button" aria-label="Tasarım ve yazılım ekipleri arasında daha iyi iş birliği yazısını önizle" data-preview-title="Tasarım ve yazılım ekipleri arasında daha iyi iş birliği" data-preview-category="Teknoloji" data-preview-time="6 dk okuma" data-preview-text="İyi teslim, dosya paylaşmaktan ibaret değildir. Erken teknik geri bildirim, durum ve hata senaryolarının birlikte düşünülmesi, ortak bileşen adları ve kısa düzenli kontrol noktaları fikirleri çalışan ürüne daha az sürtünmeyle taşır."><span class="cover-index">N. 06</span><span class="grid-lines"></span><span class="grid-orb"></span><span class="cover-caption">SHARED<br>LANGUAGE</span></button>
+                    <div class="blog-card-content"><div class="blog-card-meta"><span>Teknoloji</span><span>6 dk</span></div><h3><button type="button" class="blog-title-button" data-preview-title="Tasarım ve yazılım ekipleri arasında daha iyi iş birliği" data-preview-category="Teknoloji" data-preview-time="6 dk okuma" data-preview-text="İyi teslim, dosya paylaşmaktan ibaret değildir. Erken teknik geri bildirim, durum ve hata senaryolarının birlikte düşünülmesi, ortak bileşen adları ve kısa düzenli kontrol noktaları fikirleri çalışan ürüne daha az sürtünmeyle taşır.">Tasarım ve yazılım ekipleri arasında daha iyi iş birliği</button></h3><p>Fikirden ürüne geçişi kolaylaştıran ortak çalışma alışkanlıkları.</p><button class="blog-card-link" type="button" data-preview-title="Tasarım ve yazılım ekipleri arasında daha iyi iş birliği" data-preview-category="Teknoloji" data-preview-time="6 dk okuma" data-preview-text="İyi teslim, dosya paylaşmaktan ibaret değildir. Erken teknik geri bildirim, durum ve hata senaryolarının birlikte düşünülmesi, ortak bileşen adları ve kısa düzenli kontrol noktaları fikirleri çalışan ürüne daha az sürtünmeyle taşır.">Yazıyı oku <span aria-hidden="true">↗</span></button></div>
+                </article>
+
+                <article class="blog-card" data-article data-category="strateji" data-title="Kullanıcı geri bildirimini ürüne dönüştürmek">
+                    <button class="blog-card-cover cover-feedback" type="button" aria-label="Kullanıcı geri bildirimini ürüne dönüştürmek yazısını önizle" data-preview-title="Kullanıcı geri bildirimini ürüne dönüştürmek" data-preview-category="Strateji" data-preview-time="5 dk okuma" data-preview-text="Geri bildirimleri yalnızca istek listesi olarak toplamayın. Hangi kullanıcı ihtiyacına işaret ettiğini araştırın, kullanım verileriyle karşılaştırın, küçük bir hipotez kurup test edin. Böylece en yüksek sesli talep yerine en önemli problemi çözersiniz."><span class="cover-index">N. 07</span><span class="feedback-card"><b>“</b><i></i><i></i><i></i></span><span class="cover-caption">LISTEN.<br>LEARN.<br>ITERATE.</span></button>
+                    <div class="blog-card-content"><div class="blog-card-meta"><span>Strateji</span><span>5 dk</span></div><h3><button type="button" class="blog-title-button" data-preview-title="Kullanıcı geri bildirimini ürüne dönüştürmek" data-preview-category="Strateji" data-preview-time="5 dk okuma" data-preview-text="Geri bildirimleri yalnızca istek listesi olarak toplamayın. Hangi kullanıcı ihtiyacına işaret ettiğini araştırın, kullanım verileriyle karşılaştırın, küçük bir hipotez kurup test edin. Böylece en yüksek sesli talep yerine en önemli problemi çözersiniz.">Kullanıcı geri bildirimini ürüne dönüştürmek</button></h3><p>Duyulanı anlamlı ürün kararlarına çevirmenin kısa yolu.</p><button class="blog-card-link" type="button" data-preview-title="Kullanıcı geri bildirimini ürüne dönüştürmek" data-preview-category="Strateji" data-preview-time="5 dk okuma" data-preview-text="Geri bildirimleri yalnızca istek listesi olarak toplamayın. Hangi kullanıcı ihtiyacına işaret ettiğini araştırın, kullanım verileriyle karşılaştırın, küçük bir hipotez kurup test edin. Böylece en yüksek sesli talep yerine en önemli problemi çözersiniz.">Yazıyı oku <span aria-hidden="true">↗</span></button></div>
+                </article>
+            </div>
+            <p class="blog-empty" id="blog-empty" hidden>Aramanızla eşleşen yazı bulamadık. Başka bir kelime deneyin.</p>
+            <button class="blog-load-more" id="blog-load-more" type="button">Daha fazla yazı göster <span aria-hidden="true">↓</span></button>
+        </section>
+
+        <section class="blog-newsletter" aria-labelledby="newsletter-title">
+            <div class="newsletter-mark" aria-hidden="true">n.</div>
+            <div class="newsletter-copy">
+                <span class="blog-overline">Ayda bir, söz</span>
+                <h2 id="newsletter-title">İyi fikirler gelen kutunuza.</h2>
+                <p>Yeni yazılarımızdan ve ekibin çalışma notlarından kısa bir seçki.</p>
+            </div>
+            <form class="newsletter-form" id="newsletter-form">
+                <label class="sr-only" for="newsletter-email">E-posta adresiniz</label>
+                <input id="newsletter-email" name="email" type="email" placeholder="E-posta adresiniz" autocomplete="email" required>
+                <button type="submit">Bültene katıl <span aria-hidden="true">→</span></button>
+                <p class="newsletter-status" id="newsletter-status" aria-live="polite">İstediğiniz zaman abonelikten çıkabilirsiniz.</p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="blog-footer">
+        <a class="blog-brand" href="../index.html"><span class="blog-brand-mark">n.</span><span>Nexa<span class="blog-brand-light">/journal</span></span></a>
+        <p>Merakla üretildi, özenle paylaşıldı.</p>
+        <span>© <span data-current-year></span> Nexa Studio</span>
+    </footer>
+
+    <dialog class="blog-dialog" id="article-dialog" aria-labelledby="dialog-title">
+        <button class="dialog-close" type="button" aria-label="Yazı önizlemesini kapat">×</button>
+        <span class="blog-overline" id="dialog-category">Yazı önizlemesi</span>
+        <h2 id="dialog-title"></h2>
+        <p class="dialog-time" id="dialog-time"></p>
+        <div class="dialog-rule"></div>
+        <p id="dialog-text"></p>
+        <p class="dialog-note">Bu HTML prototipindeki yazı önizlemesidir.</p>
+    </dialog>
+</body>
+</html>

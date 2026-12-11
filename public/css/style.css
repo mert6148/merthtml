@@ -1,3 +1,4 @@
+:root { color-scheme: light; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: "Aptos", "Segoe UI", system-ui, sans-serif; color: #18352e; background: #f3f7f3; }
 .auth-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
