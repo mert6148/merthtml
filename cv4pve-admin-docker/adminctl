@@ -1,0 +1,383 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: Copyright Corsinvest Srl
+# SPDX-License-Identifier: AGPL-3.0-only
+
+set -eo pipefail
+cd "$(dirname "$0")"
+
+# Load configuration
+if [ -f .env ]; then
+    # Export variables from .env (skip comments and empty lines).
+    # Read line by line: a value may hold spaces or characters the shell would expand.
+    while IFS= read -r line || [ -n "$line" ]; do
+        line="${line%$'\r'}"
+        case "$line" in ''|'#'*) continue ;; esac
+        key="${line%%=*}"
+        value="${line#*=}"
+        [ "$key" = "$line" ] && continue
+        # One pair of surrounding quotes is not part of the value, as for docker compose
+        case "$value" in
+            \"*\") value="${value#\"}"; value="${value%\"}" ;;
+            \'*\') value="${value#\'}"; value="${value%\'}" ;;
+        esac
+        export "$key=$value"
+    done < .env
+else
+    echo "Error: .env file not found"
+    echo "It is created by the installer next to this script: see https://corsinvest.github.io/cv4pve-admin/docker/"
+    exit 1
+fi
+
+show_help() {
+    cat << 'EOF'
+   ______                _                      __
+  / ____/___  __________(_)___ _   _____  _____/ /_
+ / /   / __ \/ ___/ ___/ / __ \ | / / _ \/ ___/ __/
+/ /___/ /_/ / /  (__  ) / / / / |/ /  __(__  ) /_
+\____/\____/_/  /____/_/_/ /_/|___/\___/____/\__/
+
+CV4PVE Admin - Management Helper
+
+Usage: ./adminctl COMMAND [OPTIONS]
+
+Commands:
+  start                    Start all services
+  stop                     Stop all services
+  restart                  Restart all services
+  update                   Pull the latest images and restart the services that changed
+  admin start|stop         Start/stop admin tools (PgWeb)
+  status                   Show services status
+  logs [SERVICE]           Show logs (optionally for specific service)
+  backup
+      db create|list       Database backups
+      data create|list     Application data backups
+      all create|list      Full backups (db + data)
+  self-update              Update adminctl + compose files from GitHub
+  help                     Show this help message
+
+Examples:
+  ./adminctl start
+  ./adminctl logs postgres
+  ./adminctl backup db create
+  ./adminctl backup all list
+  ./adminctl admin start
+  ./adminctl admin stop
+  ./adminctl self-update
+  ./adminctl update
+
+Note: You can also use 'docker compose' commands directly if you prefer.
+      See README.md for more information.
+
+Documentation: https://corsinvest.github.io/cv4pve-admin/docker/
+EOF
+}
+
+case "${1:-}" in
+    start)
+        echo "Starting CV4PVE Admin..."
+        docker compose up -d
+        echo ""
+        echo "CV4PVE Admin started successfully"
+        echo "Access: http://localhost:${CV4PVE_ADMIN_PORT}"
+        echo ""
+        ;;
+
+    stop)
+        echo "Stopping CV4PVE Admin..."
+        docker compose down
+        echo "Services stopped"
+        ;;
+
+    restart)
+        echo "Restarting CV4PVE Admin..."
+        docker compose restart
+        echo "Services restarted"
+        ;;
+
+    update)
+        # Images only: the PostgreSQL major version stays the one written in the compose file
+        echo "Updating CV4PVE Admin..."
+        echo "Tip: './adminctl backup all create' first keeps a copy to go back to."
+        echo ""
+        docker compose pull
+        docker compose up -d
+        echo ""
+        echo "CV4PVE Admin updated"
+        echo "Access: http://localhost:${CV4PVE_ADMIN_PORT}"
+        echo ""
+        ;;
+
+    admin)
+        case "${2:-}" in
+            start)
+                echo "Starting CV4PVE Admin with admin tools..."
+                docker compose --profile admin up -d
+                echo ""
+                echo "Started with admin tools"
+                echo "CV4PVE Admin: http://localhost:${CV4PVE_ADMIN_PORT}"
+                echo "PgWeb:        http://localhost:${PGWEB_PORT}"
+                echo ""
+                ;;
+            stop)
+                echo "Stopping admin tools..."
+                docker compose --profile admin stop pgweb
+                docker compose --profile admin rm -f pgweb
+                echo "Admin tools stopped"
+                ;;
+            *)
+                echo "Usage: ./adminctl admin [start|stop]"
+                exit 1
+                ;;
+        esac
+        ;;
+
+    status)
+        docker compose ps
+        ;;
+
+    logs)
+        if [ -z "${2:-}" ]; then
+            echo "Showing logs for all services (Ctrl+C to stop)..."
+            echo ""
+            docker compose logs -f --tail=50
+        else
+            echo "Showing logs for $2 (Ctrl+C to stop)..."
+            echo ""
+            docker compose logs -f --tail=100 "$2"
+        fi
+        ;;
+
+    backup)
+        # Ensure backup directories exist
+        mkdir -p "${BACKUP_DIR}/db" "${BACKUP_DIR}/data" "${BACKUP_DIR}/all"
+
+        TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+
+        case "${2:-}" in
+            db)
+                case "${3:-}" in
+                    create)
+                        BACKUP_FILE="${BACKUP_DIR}/db/db-${TIMESTAMP}.sql.gz"
+                        echo "Creating database backup..."
+                        if docker compose exec -T postgres pg_dump -U ${POSTGRES_USER} ${POSTGRES_DB} | gzip > "$BACKUP_FILE" 2>/dev/null; then
+                            BACKUP_SIZE=$(du -h "$BACKUP_FILE" | cut -f1)
+                            echo "Backup created successfully"
+                            echo "   File: $BACKUP_FILE"
+                            echo "   Size: $BACKUP_SIZE"
+                            echo ""
+                            echo "Restore: gunzip -c $BACKUP_FILE | docker compose exec -T postgres psql -U ${POSTGRES_USER} ${POSTGRES_DB}"
+                        else
+                            echo "Backup failed"
+                            rm -f "$BACKUP_FILE"
+                            exit 1
+                        fi
+                        ;;
+                    list)
+                        echo "Database backups:"
+                        echo ""
+                        if ls "${BACKUP_DIR}"/db/*.sql.gz 1> /dev/null 2>&1; then
+                            ls -lh "${BACKUP_DIR}"/db/*.sql.gz | awk '{print "   " $9 " (" $5 ")"}'
+                        else
+                            echo "   No backups found"
+                        fi
+                        ;;
+                    *)
+                        echo "Usage: ./adminctl backup db [create|list]"
+                        exit 1
+                        ;;
+                esac
+                ;;
+            data)
+                case "${3:-}" in
+                    create)
+                        BACKUP_FILE="${BACKUP_DIR}/data/data-${TIMESTAMP}.tar.gz"
+                        echo "Creating data backup..."
+                        if docker compose exec -T cv4pve-admin tar -czf - -C /app data > "$BACKUP_FILE" 2>/dev/null; then
+                            BACKUP_SIZE=$(du -h "$BACKUP_FILE" | cut -f1)
+                            echo "Backup created successfully"
+                            echo "   File: $BACKUP_FILE"
+                            echo "   Size: $BACKUP_SIZE"
+                            echo ""
+                            echo "Restore: docker compose exec -T cv4pve-admin tar -xzf - -C /app < $BACKUP_FILE"
+                        else
+                            echo "Backup failed"
+                            rm -f "$BACKUP_FILE"
+                            exit 1
+                        fi
+                        ;;
+                    list)
+                        echo "Data backups:"
+                        echo ""
+                        if ls "${BACKUP_DIR}"/data/*.tar.gz 1> /dev/null 2>&1; then
+                            ls -lh "${BACKUP_DIR}"/data/*.tar.gz | awk '{print "   " $9 " (" $5 ")"}'
+                        else
+                            echo "   No backups found"
+                        fi
+                        ;;
+                    *)
+                        echo "Usage: ./adminctl backup data [create|list]"
+                        exit 1
+                        ;;
+                esac
+                ;;
+            all)
+                case "${3:-}" in
+                    create)
+                        BACKUP_FILE="${BACKUP_DIR}/all/all-${TIMESTAMP}.tar.gz"
+                        TMP_DIR=$(mktemp -d)
+                        echo "Creating full backup..."
+
+                        # Backup database
+                        echo "   Backing up database..."
+                        if ! docker compose exec -T postgres pg_dump -U ${POSTGRES_USER} ${POSTGRES_DB} | gzip > "$TMP_DIR/db.sql.gz" 2>/dev/null; then
+                            echo "Database backup failed"
+                            rm -rf "$TMP_DIR"
+                            exit 1
+                        fi
+
+                        # Backup data
+                        echo "   Backing up data..."
+                        if ! docker compose exec -T cv4pve-admin tar -czf - -C /app data > "$TMP_DIR/data.tar.gz" 2>/dev/null; then
+                            echo "Data backup failed"
+                            rm -rf "$TMP_DIR"
+                            exit 1
+                        fi
+
+                        # Create combined archive
+                        echo "   Creating archive..."
+                        if tar -czf "$BACKUP_FILE" -C "$TMP_DIR" db.sql.gz data.tar.gz 2>/dev/null; then
+                            rm -rf "$TMP_DIR"
+                            BACKUP_SIZE=$(du -h "$BACKUP_FILE" | cut -f1)
+                            echo "Backup created successfully"
+                            echo "   File: $BACKUP_FILE"
+                            echo "   Size: $BACKUP_SIZE"
+                            echo ""
+                            echo "Restore manually: extract and restore db + data separately"
+                        else
+                            echo "Backup failed"
+                            rm -rf "$TMP_DIR"
+                            rm -f "$BACKUP_FILE"
+                            exit 1
+                        fi
+                        ;;
+                    list)
+                        echo "Full backups:"
+                        echo ""
+                        if ls "${BACKUP_DIR}"/all/*.tar.gz 1> /dev/null 2>&1; then
+                            ls -lh "${BACKUP_DIR}"/all/*.tar.gz | awk '{print "   " $9 " (" $5 ")"}'
+                        else
+                            echo "   No backups found"
+                        fi
+                        ;;
+                    *)
+                        echo "Usage: ./adminctl backup all [create|list]"
+                        exit 1
+                        ;;
+                esac
+                ;;
+            *)
+                echo "Usage: ./adminctl backup [db|data|all] [create|list]"
+                exit 1
+                ;;
+        esac
+        ;;
+
+    self-update)
+        # Refresh adminctl + compose files from GitHub main. Does NOT touch
+        # .env, data/, or backups/.
+        BASE_URL="https://raw.githubusercontent.com/Corsinvest/cv4pve-admin/main/src/docker"
+        FILES=("adminctl" "docker-compose-ce.yaml" "docker-compose-ee.yaml")
+        TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+        SNAPSHOT_DIR="self-update-backups/${TIMESTAMP}"
+
+        echo "Self-updating adminctl and compose files from GitHub..."
+        echo "Source: ${BASE_URL}"
+        echo ""
+
+        # Detect active edition so we can regenerate docker-compose.yaml later.
+        ACTIVE_EDITION=""
+        if [ -f docker-compose.yaml ]; then
+            if [ -f docker-compose-ee.yaml ] && cmp -s docker-compose.yaml docker-compose-ee.yaml; then
+                ACTIVE_EDITION="ee"
+            elif [ -f docker-compose-ce.yaml ] && cmp -s docker-compose.yaml docker-compose-ce.yaml; then
+                ACTIVE_EDITION="ce"
+            else
+                echo "Warning: docker-compose.yaml looks customized — will not regenerate it."
+            fi
+        fi
+
+        # Download to staging first; partial failure leaves the install untouched.
+        STAGING_DIR=$(mktemp -d)
+        trap 'rm -rf "$STAGING_DIR"' EXIT
+
+        echo "Downloading latest files..."
+        for file in "${FILES[@]}"; do
+            echo "   - $file"
+            if ! curl -fsSL -o "${STAGING_DIR}/${file}" "${BASE_URL}/${file}"; then
+                echo "Failed to download ${file}. Aborting, no files changed."
+                exit 1
+            fi
+        done
+        echo ""
+
+        # Snapshot current files before overwriting.
+        mkdir -p "$SNAPSHOT_DIR"
+        echo "Snapshotting current files into ${SNAPSHOT_DIR}/"
+        for file in "${FILES[@]}" docker-compose.yaml; do
+            if [ -f "$file" ]; then
+                cp "$file" "${SNAPSHOT_DIR}/${file}"
+            fi
+        done
+        echo ""
+
+        echo "Changes detected:"
+        CHANGED=0
+        for file in "${FILES[@]}"; do
+            if [ ! -f "$file" ]; then
+                echo "   + $file (new)"
+                CHANGED=1
+            elif ! cmp -s "$file" "${STAGING_DIR}/${file}"; then
+                echo "   ~ $file (updated)"
+                CHANGED=1
+            fi
+        done
+        if [ $CHANGED -eq 0 ]; then
+            echo "   (none — already up to date)"
+            rm -rf "$SNAPSHOT_DIR"
+            rmdir self-update-backups 2>/dev/null || true
+            echo ""
+            echo "Already up to date."
+            exit 0
+        fi
+        echo ""
+
+        # Atomic mv: safe for the running script — kernel keeps the old inode alive until exit.
+        echo "Applying updates..."
+        for file in "${FILES[@]}"; do
+            mv "${STAGING_DIR}/${file}" "${file}"
+        done
+        chmod +x adminctl
+
+        if [ -n "$ACTIVE_EDITION" ]; then
+            cp "docker-compose-${ACTIVE_EDITION}.yaml" docker-compose.yaml
+            echo "   Regenerated docker-compose.yaml from docker-compose-${ACTIVE_EDITION}.yaml"
+        fi
+        echo ""
+
+        echo "Self-update complete."
+        echo "   Snapshot kept at: ${SNAPSHOT_DIR}/"
+        echo ""
+        echo "Next step: review the changes, then './adminctl update' to pull the new images and apply them."
+        ;;
+
+    help|--help|-h|"")
+        show_help
+        ;;
+
+    *)
+        echo "Unknown command: $1"
+        echo ""
+        show_help
+        exit 1
+        ;;
+esac

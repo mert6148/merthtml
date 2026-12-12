@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Nexa projesi için kurulum, yapı, kimlik doğrulama ve yönetim paneli dokümantasyonu.">
+    <meta name="theme-color" content="#f5f7f4">
+    <title>Dokümantasyon | Nexa</title>
+    <link rel="stylesheet" href="docs.css">
+    <script src="docs.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="topbar">
+        <a class="brand" href="#top" aria-label="Nexa dokümantasyon ana sayfa">
+            <span class="brand-mark" aria-hidden="true">n.</span>
+            <span>Nexa <span class="brand-muted">/ docs</span></span>
+        </a>
+        <div class="topbar-actions">
+            <label class="search-box">
+                <span class="visually-hidden">Dokümantasyonda ara</span>
+                <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="m13 13 4 4"></path></svg>
+                <input id="docsSearch" type="search" placeholder="Dokümantasyonda ara..." autocomplete="off">
+                <kbd>/</kbd>
+            </label>
+            <a class="site-link" href="../public/index.html">Siteyi görüntüle <span aria-hidden="true">↗</span></a>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-controls="docsSidebar" aria-expanded="false" aria-label="Dokümantasyon menüsünü aç">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="docs-layout" id="top">
+        <aside class="sidebar" id="docsSidebar" aria-label="Dokümantasyon menüsü">
+            <p class="sidebar-label">BAŞLANGIÇ</p>
+            <nav class="doc-nav">
+                <a class="active" href="#overview"><span class="nav-icon">⌂</span>Genel bakış</a>
+                <a href="#setup"><span class="nav-icon">↗</span>Kurulum ve çalıştırma</a>
+                <a href="#structure"><span class="nav-icon">▤</span>Proje yapısı</a>
+                <a href="#pages"><span class="nav-icon">▧</span>Site sayfaları</a>
+                <p class="sidebar-label nav-group-label">UYGULAMA</p>
+                <a href="#auth"><span class="nav-icon">◈</span>Oturum ve kayıt</a>
+                <a href="#admin"><span class="nav-icon">▦</span>Yönetim paneli</a>
+                <a href="#design"><span class="nav-icon">◌</span>Tasarım ve stiller</a>
+                <a href="#troubleshooting"><span class="nav-icon">?</span>Sorun giderme</a>
+            </nav>
+            <div class="sidebar-note">
+                <span class="status-dot"></span>
+                <div><strong>Proje notu</strong><p>Frontend statik HTML; giriş ve kullanıcı verileri için PHP ile MySQL gerekir.</p></div>
+            </div>
+            <div class="sidebar-footer">Nexa/Studio <span>·</span> Dokümantasyon</div>
+        </aside>
+
+        <main class="content" id="main-content">
+            <div class="breadcrumbs"><a href="../public/index.html">Nexa</a><span>/</span><span>Dokümantasyon</span></div>
+            <section class="intro doc-section" id="overview" data-doc-section>
+                <div class="eyebrow"><span class="eyebrow-line"></span> PROJE REHBERİ</div>
+                <h1>Nexa'yı tanıyın<span class="heading-dot">.</span></h1>
+                <p class="intro-copy">Kurulumdan kullanıcı yönetimine kadar proje hakkında bilmeniz gerekenler. Bu rehber, uygulamanın gerçek klasör ve dosya yapısını takip eder.</p>
+                <div class="intro-meta"><span class="status-dot"></span>HTML · CSS · JavaScript · PHP · MySQL <span class="meta-divider">|</span> Türkçe dokümantasyon</div>
+            </section>
+
+            <section class="quick-grid" aria-label="Hızlı bağlantılar">
+                <a class="quick-card" href="#setup"><span class="quick-icon green">01</span><span><strong>Hızlı başlangıç</strong><small>Projeyi yerelde çalıştırın</small></span><span class="quick-arrow">↗</span></a>
+                <a class="quick-card" href="#structure"><span class="quick-icon blue">02</span><span><strong>Dosya yapısı</strong><small>Önemli klasörleri keşfedin</small></span><span class="quick-arrow">↗</span></a>
+                <a class="quick-card" href="#auth"><span class="quick-icon amber">03</span><span><strong>Kimlik doğrulama</strong><small>PHP oturum akışını anlayın</small></span><span class="quick-arrow">↗</span></a>
+            </section>
+
+            <div class="doc-divider"></div>
+            <section class="doc-section" id="setup" data-doc-section>
+                <div class="section-heading"><span class="section-number">01</span><div><p class="eyebrow">BAŞLARKEN</p><h2>Kurulum ve çalıştırma</h2></div></div>
+                <p>Projede Bootstrap ve Sass npm bağımlılıkları tanımlıdır. Bootstrap stil ve script dosyaları sayfalarda yerel <code>node_modules</code> yolundan kullanılır; paketleri CDN'den indirmek gerekmez.</p>
+                <h3>Gereksinimler</h3>
+                <ul class="check-list">
+                    <li>Node.js ve npm (paketleri kurmak ve SCSS'i derlemek için)</li>
+                    <li>PHP 8+; MySQL bağlantısı için PDO MySQL ve kayıt akışı için mbstring eklentileri</li>
+                    <li>MySQL/MariaDB veritabanı (giriş, kayıt ve admin kullanıcı ekranları için)</li>
+                </ul>
+                <h3>Bağımlılıkları yükleyin</h3>
+                <div class="code-block"><div class="code-caption"><span>TERMINAL</span><button type="button" data-copy>kopyala</button></div><pre><code>npm install</code></pre></div>
+                <h3>Yerel PHP sunucusunu başlatın</h3>
+                <p>Komutu depo kök dizininde çalıştırın. Siteyi <code>/public/</code> yolundan, PHP uç noktalarını ise kökteki <code>/auth/</code> dizininden açın.</p>
+                <div class="code-block"><div class="code-caption"><span>TERMINAL · DEPO KÖK DİZİNİ</span><button type="button" data-copy>kopyala</button></div><pre><code>php -S 127.0.0.1:8000</code></pre></div>
+                <p>Ardından <a href="http://127.0.0.1:8000/public/">http://127.0.0.1:8000/public/</a> adresini açın. Sadece statik görünümü incelemek için HTML dosyalarını bir statik sunucuda açabilirsiniz; PHP kimlik doğrulama işlevleri bu durumda çalışmaz.</p>
+                <h3>Veritabanını hazırlayın</h3>
+                <p><code>database.sql</code> dosyasını MySQL sunucunuza yükleyin. Bağlantı bilgileri <code>auth/config.php</code> tarafından ortam değişkenlerinden okunur:</p>
+                <div class="code-block"><div class="code-caption"><span>ORTAM DEĞİŞKENLERİ</span><button type="button" data-copy>kopyala</button></div><pre><code>DB_HOST=localhost
+DB_NAME=website_db
+DB_USER=root
+DB_PASSWORD=</code></pre></div>
+                <p class="callout warning"><strong>Güvenlik:</strong> Örnek yerel veritabanı değerlerini üretimde kullanmayın. Güçlü, özel kimlik bilgileri tanımlayın ve örnek kullanıcı kayıtlarını canlı ortama taşımayın.</p>
+            </section>
+
+            <section class="doc-section" id="structure" data-doc-section>
+                <div class="section-heading"><span class="section-number">02</span><div><p class="eyebrow">KOD TABANI</p><h2>Proje yapısı</h2></div></div>
+                <p>Kaynakların çoğu <code>public/</code> altında bulunur. Kimlik doğrulama uç noktaları ve veritabanı şeması depo kökünde ayrı tutulur.</p>
+                <div class="tree-block" role="region" aria-label="Proje klasör yapısı"><pre><code>/
+├── auth/                 PHP oturum, giriş, kayıt ve API
+├── docs/                 Bu dokümantasyon alanı
+├── public/
+│   ├── admin/            Yönetim paneli ve kullanıcı ekranları
+│   ├── auth/             Giriş ve kayıt HTML ekranları
+│   ├── css/              Site, blog ve responsive stiller
+│   ├── js/               Menü, formlar ve blog etkileşimleri
+│   ├── pages/            Hakkımızda, blog, iletişim, projeler
+│   └── index.html        Kurumsal ana sayfa
+├── database.sql          MySQL şeması ve örnek kayıt
+└── package.json          Bootstrap, Sass ve araç bağımlılıkları</code></pre></div>
+                <p><code>src/</code> ve kök dizindeki eski HTML dosyaları da depoda yer alır; aktif Nexa web arayüzü bu rehberde anlatıldığı şekilde <code>public/</code> altındadır.</p>
+            </section>
+
+            <section class="doc-section" id="pages" data-doc-section>
+                <div class="section-heading"><span class="section-number">03</span><div><p class="eyebrow">ÖN YÜZ</p><h2>Site sayfaları</h2></div></div>
+                <p>Ana navigasyon ve sayfa içerikleri bağımsız HTML dosyalarıdır. Ortak kurumsal görünüm <code>public/css/site.css</code> ile sağlanır.</p>
+                <div class="link-grid">
+                    <a href="../public/index.html"><strong>Ana sayfa</strong><span>public/index.html</span><b>↗</b></a>
+                    <a href="../public/pages/about.html"><strong>Hakkımızda</strong><span>public/pages/about.html</span><b>↗</b></a>
+                    <a href="../public/pages/blog.html"><strong>Blog</strong><span>public/pages/blog.html</span><b>↗</b></a>
+                    <a href="../public/pages/contact.html"><strong>İletişim</strong><span>public/pages/contact.html</span><b>↗</b></a>
+                    <a href="../public/pages/reference.html"><strong>Projeler</strong><span>public/pages/reference.html</span><b>↗</b></a>
+                    <a href="../public/auth/login.html"><strong>Giriş / kayıt</strong><span>public/auth/</span><b>↗</b></a>
+                </div>
+                <p>Blog arama, kategori filtresi ve yazı önizleme etkileşimleri <code>public/js/blog.js</code> içindedir. Genel navigasyon ve kimlik doğrulama formları <code>public/js/main.js</code> üzerinden çalışır.</p>
+            </section>
+
+            <section class="doc-section" id="auth" data-doc-section>
+                <div class="section-heading"><span class="section-number">04</span><div><p class="eyebrow">HESAP GÜVENLİĞİ</p><h2>Oturum ve kayıt</h2></div></div>
+                <p>Giriş ve kayıt formları JSON isteklerini <code>auth/login.php</code> ve <code>auth/register.php</code> uç noktalarına gönderir. Form gönderiminden önce <code>auth/session.php</code> üzerinden CSRF token alınır.</p>
+                <div class="feature-list">
+                    <div><span class="feature-check">✓</span><p><strong>Oturum çerezi</strong><br>HttpOnly ve SameSite=Lax olarak ayarlanır; HTTPS isteklerinde Secure işaretlenir.</p></div>
+                    <div><span class="feature-check">✓</span><p><strong>CSRF ve oturum yenileme</strong><br>Yazma istekleri token ile doğrulanır; başarılı girişte oturum kimliği yenilenir.</p></div>
+                    <div><span class="feature-check">✓</span><p><strong>Şifre ve sorgular</strong><br>Şifreler password_hash ile saklanır; SQL sorgularında PDO prepared statement kullanılır.</p></div>
+                    <div><span class="feature-check">✓</span><p><strong>Giriş denemeleri</strong><br>IP başına başarısız denemeler oturum içinde sayılır; eşik aşıldığında geçici bekleme uygulanır.</p></div>
+                </div>
+                <p class="callout"><strong>Not:</strong> Üretime almadan önce HTTPS, veritabanı izinleri, yedekleme ve sunucu yapılandırmasını ayrıca gözden geçirin. İstemci tarafı doğrulama tek başına güvenlik sınırı değildir; sunucu doğrulaması esas alınır.</p>
+            </section>
+
+            <section class="doc-section" id="admin" data-doc-section>
+                <div class="section-heading"><span class="section-number">05</span><div><p class="eyebrow">YÖNETİM</p><h2>Yönetim paneli</h2></div></div>
+                <p>Panel ekranları <code>public/admin/</code> altındadır. Kullanıcı listesi ve temel kullanıcı istatistikleri, oturumda admin rolü gerektiren <code>auth/api.php</code> API'sinden alınır.</p>
+                <div class="endpoint-list">
+                    <div><span class="method get">GET</span><code>auth/api.php?action=users</code><span>Kullanıcı listesini getirir.</span></div>
+                    <div><span class="method get">GET</span><code>auth/api.php?action=stats</code><span>Kullanıcı sayılarını ve aylık yeni kayıtları getirir.</span></div>
+                    <div><span class="method post">POST</span><code>auth/api.php?action=toggle</code><span>CSRF token ile kullanıcının aktif durumunu değiştirir.</span></div>
+                </div>
+                <p>Panelin ana, analiz, kullanıcı ve ayarlar ekranlarına <a href="../public/admin/index.html">yönetim panelinden</a> ulaşabilirsiniz. İstatistik grafiklerinde Chart.js kullanılır.</p>
+            </section>
+
+            <section class="doc-section" id="design" data-doc-section>
+                <div class="section-heading"><span class="section-number">06</span><div><p class="eyebrow">GÖRSEL SİSTEM</p><h2>Tasarım ve stiller</h2></div></div>
+                <p>Renkler ve temel bileşenler Nexa'nın yeşil tonlu görsel dilini takip eder. SCSS kaynak dosyası ile CSS çıktısını birlikte güncel tutun.</p>
+                <div class="code-block"><div class="code-caption"><span>SCSS DERLEME</span><button type="button" data-copy>kopyala</button></div><pre><code>npm run build:site-css</code></pre></div>
+                <ul class="plain-list">
+                    <li><code>public/css/site.scss</code> — Tasarım değişkenleri ve ana stil kaynağı.</li>
+                    <li><code>public/css/site.css</code> — Tarayıcıda yüklenen derlenmiş stil dosyası.</li>
+                    <li><code>public/css/blog.css</code> — Blog sayfasına özel bileşenler.</li>
+                    <li><code>public/css/responsive.css</code> ve <code>animations.css</code> — Responsive ve hareket stilleri.</li>
+                </ul>
+                <p>Bootstrap npm paketiyle sağlanır. Yeni sayfalarda, HTML dosyasının bulunduğu konuma göre <code>node_modules/bootstrap/dist/</code> yolunu doğru göreli yolla bağlayın.</p>
+            </section>
+
+            <section class="doc-section" id="troubleshooting" data-doc-section>
+                <div class="section-heading"><span class="section-number">07</span><div><p class="eyebrow">YARDIM</p><h2>Sorun giderme</h2></div></div>
+                <div class="faq-list">
+                    <details><summary>Giriş veya kayıt isteği yanıt vermiyor</summary><p>Sayfayı PHP sunucusu üzerinden açtığınızı, PHP PDO MySQL ve mbstring eklentilerinin etkin olduğunu ve tarayıcı isteğinin <code>/auth/</code> uç noktalarına ulaştığını doğrulayın.</p></details>
+                    <details><summary>Veritabanı bağlantı hatası alıyorum</summary><p><code>database.sql</code> şemasının yüklü olduğunu ve <code>DB_HOST</code>, <code>DB_NAME</code>, <code>DB_USER</code>, <code>DB_PASSWORD</code> değerlerinin PHP sunucu sürecinde tanımlandığını kontrol edin.</p></details>
+                    <details><summary>Bootstrap stilleri görünmüyor</summary><p>Proje kökünde <code>npm install</code> çalıştırın; ardından sayfanın konumuna göre Bootstrap CSS göreli yolunu ve tarayıcı geliştirici araçlarındaki ağ hatalarını kontrol edin.</p></details>
+                    <details><summary>Dokümantasyon araması nasıl çalışıyor?</summary><p>Arama bu sayfadaki başlık ve metinleri tarayıcıda filtreler. Sunucuya istek göndermez; arama terimi saklanmaz.</p></details>
+                </div>
+            </section>
+
+            <div class="search-empty" id="searchEmpty" role="status" hidden>Aramanızla eşleşen bir bölüm bulunamadı. Başka bir terim deneyin.</div>
+            <footer class="content-footer"><span>Nexa/Studio dokümantasyonu</span><a href="#top">Başa dön ↑</a></footer>
+        </main>
+    </div>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+</body>
+</html>
