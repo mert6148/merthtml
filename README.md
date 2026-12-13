@@ -19,6 +19,8 @@ Bu proje, modern bir web sitesi ve yönetim paneli içeren full-stack bir web uy
 - Chart.js
 - PHP
 - MySQL
+- Python Venv
+- Bootstrap Node Modules
 
 ## 📁 Proje Yapısı
 
@@ -69,7 +71,7 @@ Bu proje MIT lisansı altında lisanslanmıştır. Detaylar için [LICENSE](LICE
 
 ## 👥 Yazarlar
 
-- **Mert Doğanay** - *İlk Geliştirici* - [GitHub](https://github.com/mertdoganay437)
+- **Mert Doğanay** - *İlk Geliştirici* - [GitHub](https://github.com/mert6148)
 
 ## 🙏 Teşekkürler
 
@@ -79,6 +81,6 @@ Bu proje MIT lisansı altında lisanslanmıştır. Detaylar için [LICENSE](LICE
 
 ## 📞 İletişim
 
-Mert Doğanay - [@mertdoganay437](https://github.com/mertdoganay437) - mertdoganay437@gmail.com
+Mert Doğanay - [@mert6148](https://github.com/mert6148) - mertdoganay437@gmail.com
 
-Proje Linki: [https://github.com/mertdoganay437/proje-adi](https://github.com/mertdoganay437/proje-adi)
+Proje Linki: [https://github.com/mert6148/merthtml.git](https://github.com/mert6148/merthtml.git)
