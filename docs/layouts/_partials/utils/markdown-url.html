@@ -1,0 +1,7 @@
+{{- with .OutputFormats.Get "markdown" -}}
+  {{- if $.IsHome -}}
+    {{- .Permalink -}}
+  {{- else -}}
+    {{- replace .Permalink "/index.md" ".md" -}}
+  {{- end -}}
+{{- end -}}

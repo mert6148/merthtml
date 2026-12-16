@@ -1,0 +1,77 @@
+/* Docs typography, reading widths, and inline code treatment.
+   Colors follow the pinned Trident semantic tokens. */
+@font-face {
+  font-family: Onest;
+  src: url("/assets/fonts/onest-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+:root.tri-next {
+  --docs-shell-width: 1200px;
+  --docs-standalone-width: 1080px;
+  /* The focus ring needs extra contrast over the blue category wash. */
+  --docs-focus-ring: var(--color-brand-600);
+  --font-sans: Onest, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tw-prose-code-bg: var(--color-surface-raised);
+  --tw-prose-code-bg-dark: var(--color-surface-raised);
+  /* Inline code keeps the selected tone's lightness without its warm tint. */
+  --docs-inline-code-bg: oklch(from var(--color-selected) l 0 0);
+}
+:root.tri-next.dark {
+  --docs-focus-ring: var(--color-control-focus);
+  --docs-inline-code-bg: var(--color-muted);
+}
+@theme inline {
+  --color-divider-light: var(--color-edge);
+  --color-divider-dark: var(--color-edge);
+
+  --font-sans: Onest, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* Disable programming ligatures to preserve the literal appearance of code (e.g., >=). */
+  --font-mono--font-feature-settings: "liga" off, "calt" off;
+  --default-font-family: var(--font-sans);
+  --color-background-light: var(--color-surface);
+  --color-background-dark: var(--color-surface);
+  --color-gray: var(--color-muted-foreground);
+  --color-gray-50: var(--color-neutral-50);
+  --color-gray-100: var(--color-neutral-100);
+  --color-gray-200: var(--color-neutral-200);
+  --color-gray-300: var(--color-neutral-300);
+  --color-gray-400: var(--color-neutral-400);
+  --color-gray-500: var(--color-neutral-500);
+  --color-gray-600: var(--color-neutral-600);
+  --color-gray-700: var(--color-neutral-700);
+  --color-gray-800: var(--color-neutral-800);
+  --color-gray-900: var(--color-neutral-900);
+  --color-gray-950: var(--color-neutral-950);
+}
+
+/* Override Typography's palettes outside its layers. Trident's semantic tokens
+   follow the active theme, including on pages using prose-invert. */
+.prose {
+  --tw-prose-body: var(--color-surface-foreground);
+  --tw-prose-headings: var(--color-surface-foreground);
+  --tw-prose-lead: var(--color-muted-foreground);
+  --tw-prose-links: var(--color-primary-ink);
+  --tw-prose-bold: var(--color-surface-foreground);
+  --tw-prose-counters: var(--color-muted-foreground);
+  --tw-prose-bullets: var(--color-muted-foreground);
+  --tw-prose-hr: var(--color-edge);
+  --tw-prose-quotes: var(--color-surface-foreground);
+  --tw-prose-quote-borders: var(--color-edge);
+  --tw-prose-captions: var(--color-muted-foreground);
+  --tw-prose-kbd: var(--color-surface-foreground);
+  --tw-prose-kbd-shadows: var(--color-edge);
+  --tw-prose-code: var(--color-surface-foreground);
+  --tw-prose-pre-code: var(--color-surface-foreground);
+  --tw-prose-pre-bg: var(--color-surface-raised);
+  --tw-prose-th-borders: var(--color-edge);
+  --tw-prose-td-borders: var(--color-edge);
+}

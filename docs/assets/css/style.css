@@ -1,0 +1,26 @@
+/* Main CSS entry point */
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@source "hugo_stats.json";
+
+@import "vendor/trident/tokens.css";
+@import "vendor/trident/dark.css";
+@import "vendor/trident/next.css";
+@import "vendor/trident/next-dark.css";
+@import "theme.css";
+@import "category-washes.css";
+
+@layer base {
+  @import "global.css";
+}
+@import "utilities.css";
+@import "docs-shell.css";
+@import "docs-search.css";
+@import "syntax.css";
+@import "components.css";
+@import "interactive-diagram.css";
+@import "chat-syntax.css";
+
+@variant dark (&:where(.dark, .dark *));
+
+@import "docs-chat.css";

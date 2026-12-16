@@ -1,0 +1,57 @@
+{{- $home := site.Home -}}
+
+# Docker Documentation
+
+{{ with $home.Description -}}
+{{ chomp (replace . "\n" " ") }}
+{{- else -}}
+Docker Documentation is the official documentation site for Docker products,
+including Docker Desktop, Docker Engine, Docker Build, Docker Compose, Docker
+Hub, Docker Scout, and Docker AI features.
+{{- end }}
+
+Use this file as a generated discovery guide for the docs site. For the complete
+page index, use [llms-full.txt](https://docs.docker.com/llms-full.txt).
+
+> Docker Skills for AI coding agents: https://docs.docker.com/ai/skills/
+> MCP endpoint for structured agent access: https://ai-backend-service.docker.com/mcp
+> Bulk text corpus for offline indexing: https://docs.docker.com/llms-full.txt
+
+## Primary sections
+
+{{- range sort (where site.Sections "Title" "!=" "") "Weight" }}
+{{- if and (ne .Params.sitemap false) (not (in (slice "includes" "tags") .Section)) }}
+- [{{ .LinkTitle | default .Title }}]({{ .Permalink }}): {{ with .Description }}{{ chomp (replace . "\n" " ") }}{{ else }}{{ .Title }} documentation.{{ end }}
+  Markdown: {{ partial "utils/markdown-url.html" . }}
+{{- end }}
+{{- end }}
+
+
+## Learn Docker
+
+- [Docker Learn](https://docs.docker.com/learn/): Tutorials and learning paths.
+
+## Product documentation
+
+{{ range hugo.Data.navigation.categories }}
+### {{ .label }}
+
+{{ range .groups }}{{ range .entries }}{{ $path := .page | default "" }}{{ $label := .label | default "" }}
+{{ with .collection }}{{ $product := index hugo.Data.navigation.products . }}{{ $path = $product.root }}{{ $label = $product.label }}{{ end }}
+{{ with site.GetPage $path }}{{ if ne .Params.sitemap false }}- [{{ $label | default .LinkTitle }}]({{ .Permalink }}): {{ .Description }}
+{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}
+
+## Reference entry points
+
+{{ range partialCached "reference-directory/groups.html" . "reference-directory" }}
+### {{ .title }}
+
+{{ range .items }}- [{{ .title }}]({{ .link | absURL }}){{ with .description }}: {{ . }}{{ end }}
+{{ end }}{{ end }}
+
+## Retrieval guidance
+
+- Prefer section landing pages above for navigation and scope selection.
+- For tutorials, getting started guides, and learning paths, use [Docker Learn](https://docs.docker.com/learn/).
+- Use [llms-full.txt](https://docs.docker.com/llms-full.txt) when you need the complete documentation corpus.
+- Use page-level markdown routes such as `https://docs.docker.com/engine/install.md` for clean per-page retrieval.

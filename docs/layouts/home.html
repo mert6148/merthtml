@@ -1,0 +1,43 @@
+{{ define "main" }}
+  <section class="home-hero">
+    <h1>How can Docker help?</h1>
+    <div x-data="docsSearch">
+      {{ partial "search-composer.html" (dict "id" "home-query") }}
+    </div>
+    <section class="home-install" aria-labelledby="quick-install-title">
+      <h2 id="quick-install-title">Quick install</h2>
+      {{ range slice (dict "label" "Docker Sandboxes" "url" "/get-docker/sandboxes/") (dict "label" "Docker Desktop" "url" "/get-docker/desktop/") (dict "label" "Docker Engine" "url" "/get-docker/engine/") }}
+        <div class="home-install-row">
+          <div>
+            <a class="home-install-product" href="{{ .url }}">{{ .label }}</a>
+            <p class="home-install-platform">Choose your platform</p>
+          </div>
+          <div class="home-install-command" hidden>
+            <div class="home-install-code copy-container">
+              <pre><code></code></pre>
+              {{ partial "code-copy.html" (dict "text" "" "label" "Copy install command") }}
+            </div>
+          </div>
+          <ul class="home-install-downloads" hidden></ul>
+        </div>
+      {{ end }}
+      <a href="/get-docker/">Other platforms &amp; installation options →</a>
+    </section>
+  </section>
+  <nav class="home-sections" aria-label="Documentation sections">
+    <ul>
+      {{ range hugo.Data.navigation.categories }}
+        <li>
+          <a class="home-section-card" href="{{ .landing }}">
+            <h2>
+              {{ .label }}
+              {{ partial "ui-icon.html" (dict "name" "arrow-right") }}
+            </h2>
+            <p>{{ .description }}</p>
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+  </nav>
+  {{ partial "whats-new.html" . }}
+{{ end }}

@@ -1,0 +1,42 @@
+{{- with index hugo.Data "whats-new" -}}
+  {{- $items := sort .items "published" "desc" -}}
+  <section
+    class="home-updates"
+    aria-labelledby="whats-new-title"
+    x-data="{ expanded: false }"
+  >
+    <h2 id="whats-new-title">What's new</h2>
+    <ol id="home-updates-list">
+      {{ range $items }}
+        <li
+          {{ if not .featured }}
+            x-cloak x-show="expanded" x-collapse.duration.300ms
+          {{ end }}
+        >
+          <time datetime="{{ .published }}"
+            >{{ .published | time.Format "Jan 2, 2006" }}</time
+          >
+          <div class="home-update">
+            <p class="home-update-product">{{ .product }}</p>
+            <h3><a href="{{ .url }}">{{ .title }}</a></h3>
+            <p class="home-update-description">{{ .description }}</p>
+          </div>
+        </li>
+      {{ end }}
+    </ol>
+    {{ if where $items "featured" false }}
+      <button
+        class="home-updates-toggle"
+        type="button"
+        @click="expanded = !expanded"
+        :aria-expanded="expanded"
+        aria-expanded="false"
+        aria-controls="home-updates-list"
+        x-cloak
+      >
+        <span x-text="expanded ? 'Show less' : 'Show more'">Show more</span>
+        {{ partial "ui-icon.html" (dict "name" "chevron-down") }}
+      </button>
+    {{ end }}
+  </section>
+{{- end -}}

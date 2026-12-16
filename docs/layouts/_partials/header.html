@@ -1,0 +1,58 @@
+{{- $context := partialCached "navigation/context.html" . .Path -}}
+<header class="site-header">
+  <div class="header-navigation">
+    <a class="site-logo" href="/" aria-label="Docker Docs home"
+      >{{ (resources.Get "images/docs-logo.svg").Content | safeHTML }}</a
+    >
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {{ range hugo.Data.navigation.categories }}
+        <a
+          href="{{ .landing }}"
+          {{ if eq .id ($context.category.id | default $.Params.category) }}
+            aria-current="true"
+          {{ end }}
+          >{{ .label }}</a
+        >
+      {{ end }}
+    </nav>
+  </div>
+  <div class="header-actions">
+    <a class="learn-link" href="https://docs.docker.com/learn">Learn</a>
+    <button
+      type="button"
+      class="search-trigger"
+      data-open-search
+      aria-keyshortcuts="Control+K Meta+K"
+    >
+      {{ partial "ui-icon.html" (dict "name" "search") }}<span
+        >Search or ask</span
+      ><kbd aria-hidden="true">⌘ K</kbd>
+    </button>
+    <button
+      type="button"
+      class="theme-toggle"
+      data-theme-toggle
+      aria-label="Change color theme"
+    >
+      <span class="theme-icon-sun"
+        >{{ partial "ui-icon.html" (dict "name" "sun") }}</span
+      >
+      <span class="theme-icon-moon"
+        >{{ partial "ui-icon.html" (dict "name" "moon") }}</span
+      >
+    </button>
+  </div>
+  <details class="mobile-nav" data-mobile-nav>
+    <summary aria-label="Main menu">
+      {{ partial "ui-icon.html" (dict "name" "menu") }}
+    </summary>
+    <nav aria-label="Mobile navigation">
+      {{ range hugo.Data.navigation.categories }}
+        <a href="{{ .landing }}">{{ .label }}</a>
+      {{ end }}<a class="learn-link" href="https://docs.docker.com/learn"
+        >Learn</a
+      >
+    </nav>
+  </details>
+</header>
+{{ partial "search-bar.html" . }}

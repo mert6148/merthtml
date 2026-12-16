@@ -1,0 +1,54 @@
+# Each line is a file pattern followed by one or more owners.
+# Owners will be requested for review when someone opens a pull request.
+
+# For more details, see https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+/content/manuals/build/ @dvdksn
+
+/content/manuals/build-cloud/ @craig-osterhout
+
+/content/manuals/compose/ @aevesdocker
+
+/content/manuals/desktop/ @aevesdocker
+
+/content/manuals/desktop/release-notes.md @aevesdocker @docker/desktop-release-approvers
+
+/content/manuals/extensions/ @aevesdocker
+
+/content/manuals/extensions-sdk/ @aevesdocker
+
+/content/manuals/scout/ @craig-osterhout
+
+/content/manuals/docker-hub/ @craig-osterhout
+
+/content/manuals/engine/ @dvdksn
+
+/content/reference/api/engine/ @dvdksn
+
+/content/reference/cli/ @dvdksn
+
+/content/manuals/subscription-billing/ @akristen
+
+/content/manuals/security/ @aevesdocker @akristen
+
+/content/manuals/admin/ @akristen
+
+/content/manuals/accounts/ @akristen
+
+/content/manuals/support/ @akristen
+
+/content/manuals/platform-release-notes.md @akristen
+
+/content/manuals/ai/ @dvdksn
+
+/content/manuals/ai/governance/ @craig-osterhout
+
+/content/reference/api/ai-governance/ @craig-osterhout
+
+/content/reference/api/ai-governance-audit-logs/ @craig-osterhout
+
+/_vendor @dvdksn
+
+/content/manuals/offload/ @aevesdocker
+
+/content/manuals/dhi/ @craig-osterhout

@@ -1,0 +1,51 @@
+<dialog
+  id="docs-search"
+  class="search-dialog"
+  aria-labelledby="search-heading"
+  x-data="docsSearch"
+  @keydown.enter="if ($event.metaKey || $event.ctrlKey) onEnter($event)"
+>
+  <div class="search-dialog-header">
+    <h2 id="search-heading">Search or ask Docker</h2>
+    <button type="button" data-close-search aria-label="Close search">
+      {{ partial "ui-icon.html" (dict "name" "x") }}
+    </button>
+  </div>
+  <label class="sr-only" for="search-query">Search documentation</label>
+  <div class="search-dialog-input" data-hj-suppress>
+    {{ partial "ui-icon.html" (dict "name" "search") }}
+    <input
+      id="search-query"
+      type="search"
+      x-model="query"
+      @input="queueSearch($event.target.value, $event.isComposing)"
+      @compositionend="queueSearch($event.target.value)"
+      @keydown.enter="onEnter($event)"
+      placeholder="Search Docker documentation…"
+      autocomplete="off"
+    />
+  </div>
+  <button
+    type="button"
+    class="search-ask"
+    data-hj-suppress
+    @click="ask()"
+    @mouseenter="$store.gordon.prefetch()"
+    @focus="$store.gordon.prefetch()"
+    :disabled="!query.trim()"
+    disabled
+  >
+    {{ partial "ui-icon.html" (dict "name" "bot") }}
+    <span class="search-ask-content">
+      <span class="search-ask-title">Ask Docker</span>
+      <span
+        class="search-ask-query"
+        x-text="query.trim() || 'Get an answer from the documentation'"
+      ></span>
+    </span>
+    <kbd x-text="/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ ↵' : 'Ctrl ↵'"
+      >Ctrl ↵</kbd
+    >
+  </button>
+  {{ partial "search-results.html" . }}
+</dialog>

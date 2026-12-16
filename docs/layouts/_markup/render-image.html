@@ -1,0 +1,21 @@
+{{- $u := urls.Parse .Destination -}}
+{{- $src := partial "markdown/resolve-image.html" . -}}
+
+{{ $params := $u.Query }}
+{{ $width := $params.Get "w" }}
+{{ $height := $params.Get "h" }}
+{{ $border := $params.Has "border" }}
+
+{{ $image := dict "src" $src "alt" .Text "caption" .Title "width" $width "height" $height "border" $border }}
+{{ if eq (lower (path.Ext $u.Path)) ".gif" }}
+  <details class="animated-image">
+    <summary>
+      {{ partial "ui-icon.html" (dict "name" "chevron-right") }}
+      <span class="animation-show-label">Show animation</span>
+      <span class="animation-hide-label">Hide animation</span>
+    </summary>
+    {{ partial "components/image.html" $image }}
+  </details>
+{{ else }}
+  {{ partial "components/image.html" $image }}
+{{ end }}

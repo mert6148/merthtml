@@ -1,0 +1,8 @@
+{{- $url := partial "markdown/resolve-link.html" . -}}
+<a
+  class="link"
+  href="{{ $url | safeURL }}"
+  {{ if strings.HasPrefix .Destination "http" }}rel="noopener"{{ end }}
+  >{{ .Text | safeHTML }}</a
+>
+{{- /* Trim template whitespace so punctuation stays adjacent to the link. */ -}}

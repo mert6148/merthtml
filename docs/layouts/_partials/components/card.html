@@ -1,0 +1,26 @@
+<div class="card">
+  {{ if .link }}
+    <a href="{{ .link }}" class="card-link">
+  {{ end }}
+    <div class="card-header">
+      {{ with .image }}
+        <img class="card-image" src="{{ . }}" alt="">
+      {{ end }}
+      {{ with .icon }}
+      <div class="card-icon">
+        <span class="card-img svg">
+          {{ partialCached "icon" . . }}
+        </span>
+      </div>
+      {{ end }}
+      <h{{ .level | default 3 }} class="card-title">{{ markdownify .title }}</h{{ .level | default 3 }}>
+    </div>
+    {{ with .description }}
+      <div class="card-content">
+        <p class="card-description">{{ . | markdownify }}</p>
+      </div>
+    {{ end }}
+  {{ if .link }}
+    </a>
+  {{ end }}
+</div>

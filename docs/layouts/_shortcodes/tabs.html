@@ -1,0 +1,8 @@
+{{- with .Inner }}{{ end -}}
+{{- $tabs := partial "components/tabs.html" . -}}
+{{- if and .Parent (eq .Parent.Name "question") -}}
+  {{- /* Keep the tabs in one Goldmark HTML block inside a question. Encode blank lines in preformatted content. */ -}}
+  {{- $resource := resources.FromString (printf "tabs/%s.html" (crypto.SHA256 $tabs)) $tabs -}}
+  {{- $tabs = replaceRE `(?m)^([ \t]*)\n` "${1}&#10;" (resources.Minify $resource).Content | safeHTML -}}
+{{- end -}}
+{{- $tabs -}}

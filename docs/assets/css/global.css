@@ -1,0 +1,46 @@
+[x-cloak=""] {
+  display: none !important;
+}
+[x-cloak="sm"] {
+  @media (width <= 768px) {
+    display: none !important;
+  }
+}
+:root {
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: var(--color-control-edge) transparent;
+}
+html {
+  scroll-padding-top: 1.5rem;
+  scroll-padding-bottom: 7rem;
+}
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-surface-foreground);
+  font-family: var(--font-sans);
+}
+button,
+summary {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--docs-focus-ring);
+  outline-offset: 4px;
+}
+mark {
+  color: var(--color-primary-ink);
+  background: transparent;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

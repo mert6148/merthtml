@@ -1,0 +1,239 @@
+@utility icon-xs {
+  svg {
+    font-size: 12px;
+  }
+}
+
+@utility icon-sm {
+  svg {
+    font-size: 16px;
+  }
+}
+
+@utility icon-md {
+  svg {
+    font-size: 24px;
+  }
+}
+
+@utility icon-lg {
+  svg {
+    font-size: 32px;
+  }
+}
+
+@utility link {
+  color: var(--color-primary-ink);
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+  font-weight: inherit;
+  .admonition & {
+    color: inherit;
+    text-decoration-line: underline;
+    &:hover {
+      color: inherit;
+    }
+  }
+}
+
+@utility invertible {
+  @apply dark:hue-rotate-180 dark:invert dark:filter;
+}
+
+@utility icon-svg {
+  svg {
+    font-size: 24px;
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    fill: currentColor;
+  }
+}
+
+@utility prose {
+  max-width: 76ch;
+  font-size: 1rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  :is(h2, h3, h4):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    font-weight: 550;
+    letter-spacing: -0.025em;
+  }
+  h2:not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    font-size: 1.65rem;
+  }
+  h3:not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    font-size: 1.25rem;
+  }
+  h2 a,
+  h3 a,
+  h4 a {
+    text-decoration: none;
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+  a:hover:not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    color: var(--color-primary-ink);
+  }
+  pre {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  table:not(.lntable) {
+    display: table;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-edge);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+  }
+  th {
+    background: var(--color-surface-raised);
+  }
+  th,
+  td {
+    padding: 0.85rem 1rem;
+  }
+  table:not(.lntable) :is(th, td) {
+    vertical-align: top;
+    overflow-wrap: normal;
+  }
+  table:not(.lntable) tr:not(:last-child) > :is(th, td),
+  table:not(.lntable) thead th {
+    border-bottom: 1px solid var(--color-edge);
+  }
+  ol {
+    list-style-type: decimal;
+  }
+  ol ol {
+    list-style-type: lower-alpha;
+  }
+
+  table:not(.lntable) code {
+    overflow-wrap: normal;
+    white-space: normal;
+  }
+
+  table.cli-options td:first-child code {
+    white-space: nowrap;
+    overflow-wrap: normal;
+  }
+
+  /* code in `inline code` style */
+  :where(code):not(
+    :where(pre code, [class~="not-prose"], [class~="not-prose"] *)
+  ) {
+    font-size: 0.875em;
+    font-weight: 400 !important;
+    border-radius: 0.25rem;
+    border: none !important;
+    padding: 4px !important;
+    background: var(--docs-inline-code-bg) !important;
+    &::before,
+    &::after {
+      content: none !important;
+    }
+  }
+
+  /* code blocks with unrecognized languages*/
+  pre:not(.chroma) {
+    @apply overflow-x-auto p-3;
+    background: var(--tw-prose-code-bg);
+    color: var(--color-surface-foreground);
+  }
+
+  .highlight {
+    @apply my-0 overflow-x-auto p-2;
+
+    /* LineTableTD */
+    .lntd {
+      vertical-align: top;
+      padding: 0;
+      margin: 0;
+      font-weight: 400;
+      border: 0;
+      &:first-child {
+        width: 0;
+      }
+    }
+
+    /* LineTable */
+    .lntable {
+      display: table;
+      width: 100%;
+      border-spacing: 0;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      /* LineNumberColumnHighlight */
+      .lntd:first-child .hl {
+        display: block;
+      }
+    }
+  }
+}
+
+@utility toc {
+  a {
+    display: block;
+    max-width: 100%;
+    padding: 0.25rem 0 0.25rem 0.625rem;
+    border-left: 2px solid transparent;
+    color: var(--color-muted-foreground);
+    text-decoration: none;
+    white-space: normal;
+    overflow-wrap: break-word;
+    &[aria-current="true"],
+    &:hover {
+      border-left-color: var(--color-info-ink);
+      color: var(--color-surface-foreground);
+    }
+  }
+}
+@utility scrollbar-hover {
+  /* Firefox: hide the thumb until hover */
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  &:hover {
+    scrollbar-color: var(--color-gray-400) transparent;
+  }
+  .dark &:hover {
+    scrollbar-color: var(--color-gray-600) transparent;
+  }
+  /* WebKit: reserve the track, reveal the thumb only on hover */
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: transparent;
+  }
+  &:hover::-webkit-scrollbar-thumb {
+    background-color: var(--color-gray-400);
+  }
+  .dark &:hover::-webkit-scrollbar-thumb {
+    background-color: var(--color-gray-600);
+  }
+}
+
+@utility chip {
+  @apply border-divider-light dark:border-divider-dark inline-flex items-center gap-1 rounded-full border bg-gray-100 px-2 text-sm text-gray-800 select-none dark:bg-gray-700 dark:text-gray-200;
+}
+
+@utility breadcrumbs {
+  /* Absolute size so breadcrumbs render identically inside and outside prose */
+  font-size: calc(var(--text-base) * 0.9);
+}
+
+.ot-sdk-show-settings {
+  @apply !text-gray-600 hover:!text-gray-800 dark:!text-gray-400 dark:hover:!text-gray-200;
+  @apply !m-0 !min-w-15 !truncate !border-none !p-0 !text-sm;
+}
+#ot-sdk-btn.ot-sdk-show-settings:hover,
+#ot-sdk-btn.optanon-show-settings:hover {
+  @apply !text-gray-600 underline decoration-1 underline-offset-4 hover:!bg-transparent dark:!text-gray-400;
+}
