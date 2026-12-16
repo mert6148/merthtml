@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="merthtml web projesinin kurulum, yapı ve geliştirme dokümantasyonu.">
+  <title>Proje Dokümantasyonu · merthtml</title>
+  <style>
+    :root{color-scheme:light;--ink:#14202b;--muted:#586878;--line:#dbe3e9;--paper:#fff;--wash:#f3f7f9;--brand:#087f8c;--brand-dark:#075a67;--code:#10212c;--code-ink:#e4f2f4;--shadow:0 16px 44px #14202b12;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;background:var(--wash);color:var(--ink)}a{color:var(--brand-dark);text-underline-offset:3px}a:hover{color:var(--brand)}.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:10px}.skip:focus{left:8px;z-index:10}.shell{max-width:1180px;margin:auto;padding:34px 24px 72px}.hero{position:relative;overflow:hidden;padding:48px clamp(24px,5vw,64px);border-radius:24px;background:linear-gradient(125deg,#102d3b,#075a67 60%,#1197a0);color:#f5ffff;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #ffffff24;border-radius:50%;right:-90px;top:-190px;box-shadow:0 0 0 40px #ffffff0b,0 0 0 80px #ffffff08}.eyebrow{font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:#9fe8e7;font-weight:750}.hero h1{max-width:760px;margin:10px 0;font-size:clamp(2.1rem,5vw,4.1rem);line-height:1.06;letter-spacing:-.045em}.hero p{max-width:700px;color:#d4e8ec;font-size:1.08rem}.badge{display:inline-flex;align-items:center;border:1px solid #ffffff44;border-radius:999px;padding:5px 11px;font-size:.8rem;margin:8px 6px 0 0;color:#e3ffff}.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:26px;margin-top:26px}.side{align-self:start;position:sticky;top:20px;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.side strong{display:block;margin:0 0 10px}.side a{display:block;padding:6px 9px;border-radius:8px;text-decoration:none;color:var(--muted);font-size:.93rem}.side a:hover{background:#e9f5f5;color:var(--brand-dark)}main{min-width:0}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,34px);margin-bottom:18px;box-shadow:var(--shadow)}h2{font-size:1.65rem;line-height:1.2;letter-spacing:-.025em;margin:0 0 14px}h3{font-size:1.08rem;margin:24px 0 8px}p{margin:9px 0 14px}.lead{font-size:1.08rem;color:#354858}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile{padding:16px;border:1px solid var(--line);border-radius:13px;background:#fbfdfe}.tile b{display:block;margin-bottom:4px}.muted{color:var(--muted)}.callout{padding:14px 16px;border-left:4px solid var(--brand);background:#eaf7f7;border-radius:0 10px 10px 0;margin:16px 0}.warn{border-color:#d2902d;background:#fff7e7}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}th{background:#f2f7f8;color:#334958}code{font: .91em ui-monospace,SFMono-Regular,Consolas,monospace;background:#edf3f5;padding:2px 5px;border-radius:5px}pre{overflow:auto;background:var(--code);color:var(--code-ink);padding:17px 18px;border-radius:12px;line-height:1.55}pre code{background:transparent;padding:0;color:inherit}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:0 0 17px 44px}.steps li:before{content:counter(step);position:absolute;left:0;top:1px;display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#dff3f2;color:var(--brand-dark);font-weight:800}.tree{font:14px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;background:#f5f8fa;border:1px solid var(--line);padding:17px;border-radius:12px}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:.8rem;color:var(--muted);margin:2px}.footer{text-align:center;color:var(--muted);font-size:.88rem;padding:18px}.top{position:fixed;right:20px;bottom:20px;background:var(--brand-dark);color:#fff;text-decoration:none;border-radius:999px;padding:9px 14px;box-shadow:var(--shadow)}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static}.side nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#content">İçeriğe geç</a>
+  <div class="shell">
+    <header class="hero">
+      <div class="eyebrow">merthtml · proje rehberi</div>
+      <h1>Proje dokümantasyonu</h1>
+      <p>Web arayüzünün, PHP/MySQL kimlik doğrulama parçalarının, Node.js araçlarının ve yardımcı servislerin yapısı; kurulum ve geliştirme adımları.</p>
+      <span class="badge">HTML · CSS · JavaScript</span><span class="badge">PHP · MySQL</span><span class="badge">Node.js · Sass</span><span class="badge">Python yardımcıları</span>
+    </header>
+    <div class="layout">
+      <aside class="side" aria-label="Sayfa içindekiler">
+        <strong>Bu sayfada</strong>
+        <nav>
+          <a href="#overview">Genel bakış</a><a href="#quickstart">Kurulum</a><a href="#structure">Klasör yapısı</a><a href="#pages">Sayfalar</a><a href="#stack">Teknolojiler</a><a href="#database">Veritabanı</a><a href="#environment">Ortam ayarları</a><a href="#commands">Komutlar</a><a href="#workflow">Geliştirme akışı</a><a href="#notes">Bilinen notlar</a>
+        </nav>
+      </aside>
+      <main id="content">
+        <section class="card" id="overview">
+          <h2>Genel bakış</h2>
+          <p class="lead">merthtml, kök dizinde çalışan çok sayfalı bir web arayüzü ve yanında PHP/MySQL tabanlı kimlik doğrulama örnekleri barındırır. Ayrıca Python kimlik doğrulama modülleri, DNS yardımcı betiği ve ayrı dokümantasyon/Compose içerikleri bulunur.</p>
+          <div class="grid">
+            <div class="tile"><b>Arayüz</b><span class="muted">Ana sayfa, hakkında, blog, iletişim, referans, giriş, kayıt ve yönetim paneli sayfaları.</span></div>
+            <div class="tile"><b>PHP ve MySQL</b><span class="muted">PDO yapılandırması, oturum ve CSRF yardımcıları, API ve SQL şemaları.</span></div>
+            <div class="tile"><b>Ön yüz araçları</b><span class="muted">npm paketleri ve Sass ile CSS derleme betiği.</span></div>
+            <div class="tile"><b>Ek bileşenler</b><span class="muted">Python auth modülleri, Azure DNS betiği ve Compose örnekleri.</span></div>
+          </div>
+          <div class="callout warn"><b>Kapsam:</b> Depoda birbirinden bağımsız örnekler ve dış dokümantasyon içerikleri de var. Aşağıdaki adımlar kökteki web uygulamasını temel alır; Docker ve Python alt projeleri ayrıca belirtilmiştir.</div>
+        </section>
+        <section class="card" id="quickstart">
+          <h2>Kurulum ve ilk çalıştırma</h2>
+          <ol class="steps">
+            <li><b>Gerekli araçları kurun.</b> Node.js/npm, PHP (PDO MySQL eklentisiyle) ve MySQL/MariaDB gerekir. Sadece statik HTML sayfalarını görüntülemek için PHP ve veritabanı şart değildir.</li>
+            <li><b>Proje klasöründe npm paketlerini kurun.</b><pre><code>npm install</code></pre></li>
+            <li><b>Sass stil dosyasını derleyin.</b><pre><code>npm run build:site-css</code></pre>Bu komut <code>public/css/site.scss</code> dosyasından <code>public/css/site.css</code> üretir.</li>
+            <li><b>Yerel web sunucusunu başlatın.</b> PHP kuruluysa proje kökünde:<pre><code>php -S 127.0.0.1:8000</code></pre>Ardından <code>http://127.0.0.1:8000/</code> adresini açın. Yalnızca statik sayfalar için VS Code Live Server gibi bir statik sunucu da kullanılabilir.</li>
+            <li><b>PHP veritabanı özelliklerini kurun.</b> MySQL/MariaDB sunucusunu başlatın, aşağıdaki veritabanı bölümündeki uygun SQL dosyasını içe aktarın ve PHP sürecine doğru ortam değişkenlerini verin.</li>
+          </ol>
+          <div class="callout"><b>npm notu:</b> <code>package.json</code> içinde bir <code>start</code> veya <code>dev</code> sunucu betiği tanımlı değil. npm bu projede paket yönetimi ve Sass derleme için kullanılıyor.</div>
+        </section>
+        <section class="card" id="structure">
+          <h2>Klasör yapısı</h2>
+          <div class="tree">merthtml/
+├── index.html, about.html, blog.html, contact.html, reference.html
+├── login.html, register.html, admin.html
+├── style.css, admin.css, admin.js, script.js
+├── auth/                    PHP oturum, kayıt, giriş ve API kodları
+│   ├── config.php           PDO ve CSRF yardımcıları
+│   ├── login.php, register.php, logout.php
+│   └── login.sql            login_db için ayrı şema
+├── database.sql             website_db şeması
+├── public/
+│   ├── frontend/            sayfa ve tema kopyaları
+│   ├── backend/             admin/giriş arayüzleri
+│   ├── css/                 Sass kaynağı ve derlenmiş stil
+│   └── js/                  tarayıcı JavaScript dosyaları
+├── src/auth/                Python auth modülleri ve security yardımcıları
+├── src/yaml/                Docker ve veritabanı örnek yapılandırmaları
+├── cv4pve-admin-docker/     ayrı Docker Compose örnek yığını
+├── docs/                    Hugo ile oluşturulmuş ayrı Docker Docs ağacı
+├── themes/                  tema kaynakları
+├── package.json             npm bağımlılıkları ve Sass komutu
+├── requirements-dns.txt     Azure DNS betiğinin Python paketleri
+├── dns.py                   Azure DNS yardımcı betiği
+├── main.js                  npm install komutunu çalıştıran yardımcı betik
+└── .env                     yerel ortam ayarları; Git tarafından yok sayılır</div>
+          <p class="muted">Dosya adları depodaki mevcut yapıyı özetler. <code>docs/</code> içindeki Hugo yapılandırması “Docker Docs” başlığını ve Docker dokümantasyon adresini kullanır; bu klasör kök web uygulamasından bağımsızdır.</p>
+        </section>
+        <section class="card" id="pages">
+          <h2>Ana sayfalar</h2>
+          <div class="table-wrap"><table><thead><tr><th>Dosya</th><th>Kullanım</th></tr></thead><tbody>
+            <tr><td><code>index.html</code></td><td>Ana sayfa ve site gezinmesi.</td></tr>
+            <tr><td><code>about.html</code></td><td>Proje/hakkında içeriği.</td></tr>
+            <tr><td><code>blog.html</code></td><td>Blog arayüzü.</td></tr>
+            <tr><td><code>contact.html</code></td><td>İletişim sayfası.</td></tr>
+            <tr><td><code>reference.html</code></td><td>Referans ve kaynak içerikleri.</td></tr>
+            <tr><td><code>login.html</code>, <code>register.html</code></td><td>Giriş ve kayıt arayüzleri; PHP uç noktaları <code>auth/</code> altındadır.</td></tr>
+            <tr><td><code>admin.html</code></td><td>Yönetim paneli arayüzü; ilişkili kodlar <code>admin.css</code> ve <code>admin.js</code>.</td></tr>
+          </tbody></table></div>
+        </section>
+        <section class="card" id="stack">
+          <h2>Teknolojiler</h2>
+          <div class="table-wrap"><table><thead><tr><th>Alan</th><th>Projede görülen teknoloji</th><th>Kaynak</th></tr></thead><tbody>
+            <tr><td>Arayüz</td><td>HTML5, CSS3, JavaScript</td><td>Kök HTML, CSS ve JS dosyaları</td></tr>
+            <tr><td>Stil derleme</td><td>Sass; npm üzerinden derleme</td><td><code>public/css/site.scss</code>, <code>build:site-css</code></td></tr>
+            <tr><td>UI ve yardımcı kütüphaneler</td><td>Bootstrap 6.0.0-alpha.2, Bootstrap Icons, Floating UI, Vanilla Calendar Pro</td><td><code>package.json</code> ve sayfa varlıkları</td></tr>
+            <tr><td>Grafik</td><td>Chart.js</td><td>Yönetim paneli arayüzü</td></tr>
+            <tr><td>Sunucu tarafı</td><td>PHP, PDO, MySQL/MariaDB</td><td><code>auth/</code> ve SQL şemaları</td></tr>
+            <tr><td>Python modülleri</td><td>Python auth kodu; Azure Identity ve Azure DNS SDK</td><td><code>src/auth/</code>, <code>dns.py</code>, <code>requirements-dns.txt</code></td></tr>
+            <tr><td>Dokümantasyon</td><td>Hugo tabanlı Docker Docs içeriği</td><td><code>docs/hugo.yaml</code></td></tr>
+          </tbody></table></div>
+          <p class="muted">Tablo, manifest ve kaynaklarda bulunan teknolojileri listeler; her npm paketi tüm sayfalarda etkin olarak kullanılmıyor olabilir.</p>
+        </section>
+        <section class="card" id="database">
+          <h2>Veritabanı</h2>
+          <p>Depoda iki ayrı SQL şeması bulunur. Hangi arayüzü çalıştırdığınıza göre yalnızca ilgili şemayı içe aktarın.</p>
+          <div class="table-wrap"><table><thead><tr><th>Dosya</th><th>Oluşturduğu veritabanı</th><th>Tablolar</th></tr></thead><tbody>
+            <tr><td><code>database.sql</code></td><td><code>website_db</code></td><td><code>users</code>, <code>posts</code>, <code>comments</code>, <code>categories</code>, <code>post_categories</code></td></tr>
+            <tr><td><code>auth/login.sql</code></td><td><code>login_db</code></td><td><code>users</code>, <code>sessions</code>, <code>login_attempts</code>, <code>user_roles</code>, <code>password_resets</code></td></tr>
+          </tbody></table></div>
+          <pre><code>mysql -u root -p &lt; database.sql
+# Ayrı giriş şemasını kurmanız gerekiyorsa:
+mysql -u root -p &lt; auth/login.sql</code></pre>
+          <p><code>auth/config.php</code>, <code>DB_HOST</code>, <code>DB_NAME</code>, <code>DB_USER</code> ve <code>DB_PASSWORD</code> ortam değişkenlerini okur. Varsayılan veritabanı adı <code>website_db</code> değeridir.</p>
+        </section>
+        <section class="card" id="environment">
+          <h2>Ortam ayarları ve gizli değerler</h2>
+          <p>Kök <code>.env</code> dosyası yerel ayarlar için oluşturulmuş ve <code>.gitignore</code> ile yok sayılmaktadır. Gerçek parola, JWT anahtarı, SMTP parolası veya API token’ı projede tanımlı olmadığından ilgili alanlar boştur.</p>
+          <div class="callout warn"><b>Önemli:</b> PHP ve Python kodu şu anda kök <code>.env</code> dosyasını otomatik yüklemiyor. Kod <code>getenv()</code>/<code>os.getenv()</code> ile süreç ortamını okur. Sunucuyu başlatmadan önce değerleri ortam değişkeni olarak sağlamanız veya uygulamaya bir dotenv yükleyicisi eklemeniz gerekir.</div>
+          <p>Python ayarları <code>JWT_SECRET_KEY</code> değerini zorunlu tutar. SMTP kullanımı için <code>SMTP_HOST</code>, <code>SMTP_PORT</code>, <code>SMTP_USER</code> ve <code>SMTP_PASS</code> kullanılır. Gerçek kimlik bilgilerini bu HTML dokümana veya Git deposuna eklemeyin.</p>
+        </section>
+        <section class="card" id="commands">
+          <h2>npm ve yardımcı komutlar</h2>
+          <div class="table-wrap"><table><thead><tr><th>Komut</th><th>Açıklama</th></tr></thead><tbody>
+            <tr><td><code>npm install</code></td><td><code>package.json</code> içindeki npm bağımlılıklarını kurar.</td></tr>
+            <tr><td><code>node main.js</code></td><td>Node.js üzerinden <code>npm install</code> komutunu başlatır ve sonucu terminale aktarır.</td></tr>
+            <tr><td><code>npm run build:site-css</code></td><td>Sass kaynağını derlenmiş CSS dosyasına dönüştürür.</td></tr>
+            <tr><td><code>python -m pip install -r requirements-dns.txt</code></td><td>Azure DNS yardımcı betiği için Python bağımlılıklarını kurar.</td></tr>
+          </tbody></table></div>
+          <p><code>dns.py</code>, Azure DNS SDK’larını kullanır. Azure erişim kimlik bilgileri Azure Identity’nin desteklediği ortam/oturum yapılandırmasıyla sağlanmalıdır.</p>
+        </section>
+        <section class="card" id="workflow">
+          <h2>Geliştirme akışı</h2>
+          <ol>
+            <li>Değişiklikten önce ilgili sayfanın kök mü yoksa <code>public/</code> altındaki kopya mı olduğunu kontrol edin.</li>
+            <li>Stil kaynağını düzenliyorsanız <code>public/css/site.scss</code> üzerinde çalışın ve derleme komutunu çalıştırın.</li>
+            <li>PHP kimlik doğrulama değişikliklerinde SQL şeması, PHP ortam değişkenleri ve oturum davranışını birlikte gözden geçirin.</li>
+            <li>Gizli değerleri yalnızca yerel ortamda tutun; <code>.env</code> dosyası Git tarafından yok sayılır.</li>
+          </ol>
+          <div class="grid"><div class="tile"><b>Stil kaynakları</b><span class="muted"><code>style.css</code>, <code>admin.css</code> ve <code>public/css/</code>.</span></div><div class="tile"><b>Tarayıcı davranışı</b><span class="muted"><code>script.js</code>, <code>admin.js</code> ve <code>public/js/</code>.</span></div></div>
+        </section>
+        <section class="card" id="notes">
+          <h2>Bilinen notlar</h2>
+          <ul>
+            <li>npm manifestinde bir test veya geliştirme sunucusu komutu tanımlı değil.</li>
+            <li>PHP/MySQL kimlik doğrulama uçları, veritabanı ve süreç ortamı doğru ayarlanmadan çalışmaz.</li>
+            <li><code>auth/login.sql</code> ayrı bir <code>login_db</code> şeması oluşturur; PHP yapılandırmasının varsayılanı ise <code>website_db</code> değeridir. Kullanılacak şemayı açıkça eşleştirin.</li>
+            <li><code>docs/</code> ağacının Hugo başlığı ve temel URL’si Docker Docs’a aittir; proje ana sayfasının dokümantasyon alanı olarak yapılandırılmamıştır.</li>
+            <li>Bootstrap sürümü manifestte <code>6.0.0-alpha.2</code> olarak belirtilmiştir; bu bir alfa sürümüdür.</li>
+          </ul>
+        </section>
+        <footer class="footer">merthtml proje dokümantasyonu · Türkçe · Bağımsız HTML dosyası</footer>
+      </main>
+    </div>
+  </div>
+  <a class="top" href="#top" aria-label="Sayfanın başına dön">↑ Başa dön</a>
+</body>
+</html>
