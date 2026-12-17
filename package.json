@@ -1,31 +1,14 @@
 {
-  "scripts": {
-    "build:site-css": "sass public/css/site.scss public/css/site.css --no-source-map"
-  },
+  "name": "merthtml",
+  "packageManager": "yarn@4.19.0",
   "dependencies": {
-    "@floating-ui/dom": "^1.8.0",
     "bootstrap": "^6.0.0-alpha.2",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.7.0",
-    "prettier": "^3.10.2",
-    "react-router": "^8.5.4",
-    "vanilla-calendar-pro": "^3.4.3",
-    "vue-google-auth": "^1.0.5"
+    "express": "^5.3.0",
+    "got": "^16.3.2",
+    "ky": "^2.3.0"
   },
   "devDependencies": {
-    "autoprefixer": "^10.7.1",
-    "css-loader": "^7.1.5",
-    "nodemon": "^3.1.11",
-    "npm-run-all": "^4.1.5",
-    "postcss": "^8.5.34",
-    "postcss-cli": "^12.0.0",
-    "postcss-loader": "^8.2.2",
-    "postcss-prefix-custom-properties": "^0.1.0",
-    "sass": "^1.109.0",
-    "sass-loader": "^17.1.1",
-    "sirv-cli": "^3.0.1",
-    "style-loader": "^4.0.0",
-    "stylelint": "^16.26.1",
-    "stylelint-config-twbs-bootstrap": "^16.1.0"
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3"
   }
 }
