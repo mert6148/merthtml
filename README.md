@@ -13,15 +13,12 @@ Bu proje, modern bir web sitesi ve yönetim paneli içeren full-stack bir web uy
 
 ## 🛠️ Teknolojiler
 
-- HTML5, CSS3 ve JavaScript
-- Bootstrap 6 alpha ve Bootstrap Icons
-- Sass ve PostCSS
+- HTML5 & CSS3
+- JavaScript (ES6+)
+- Bootstrap 5
 - Chart.js
-- PHP ve MySQL
-- Python ve sanal ortamlar
-- npm, Nodemon, Stylelint ve Prettier
-- Vanilla Calendar Pro
-- Floating UI
+- PHP
+- MySQL
 - Python Venv
 - Bootstrap Node Modules
 
