@@ -81,6 +81,9 @@ Bu proje MIT lisansı altında lisanslanmıştır. Detaylar için [LICENSE](LICE
 
 ## 📞 İletişim
 
-Mert Doğanay - [@mert6148](https://github.com/mert6148) - mertdoganay437@gmail.com
+Ad: Mert Doğanay
+Gmail: mertdoganay437@gmail.com, mertdoganay034gmail.com
+Tel: +905334727561
+
 
 Proje Linki: [https://github.com/mert6148/merthtml.git](https://github.com/mert6148/merthtml.git)
