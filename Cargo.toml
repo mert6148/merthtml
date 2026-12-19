@@ -1,0 +1,10 @@
+[package]
+name = "merthtml-library"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "merthtml_library"
+path = "src/lib/main.rs"
+
+[dependencies]
