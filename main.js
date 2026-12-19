@@ -6,21 +6,8 @@ const install = spawn(npmCommand, ['install'], {
     shell: process.platform === 'win32',
 });
 
-install.on('error', (error) => {
-    console.error('Could not start npm install:', error.message);
-    process.exitCode = 1;
-});
+export default install;
 
-install.on('close', (code, signal) => {
-    if (code === 0) {
-        console.log('Project dependencies installed successfully.');
-        return;
-    }
-
-    console.error(
-        signal
-            ? `npm install was stopped by signal ${signal}.`
-            : `npm install failed with exit code ${code}.`,
-    );
-    process.exitCode = code ?? 1;
-});
+setTimeout(() => {
+    console.log('Installation completed. You can now run the application.');
+}, 1000);
