@@ -20,6 +20,13 @@ class Administor
 
     public function getAdministorByEmail($email)
     {
+        $tableName = (new AdministorModel())->getTable();
         return AdministorModel::where('email', $email)->first();
+    }
+
+    public function getAdministorById($id)
+    {
+        $tableName = (new AdministorModel())->getTable();
+        return AdministorModel::find($id);
     }
 }
