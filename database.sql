@@ -80,3 +80,24 @@ CREATE TABLE IF NOT EXISTS media (
 INSERT INTO users (fullname, email, password, role)
 VALUES ('Test Kullanıcı', 'test@test.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin')
 ON DUPLICATE KEY UPDATE email = email;
+
+-- Örnek kategori ekleme
+INSERT INTO categories (name)
+VALUES ('Genel'), ('Teknoloji'), ('Sağlık'), ('Spor')
+ON DUPLICATE KEY UPDATE name = name;
+
+-- Örnek etiket ekleme
+INSERT INTO tags (name)
+VALUES ('PHP'), ('MySQL'), ('JavaScript'), ('HTML'), ('CSS')
+ON DUPLICATE KEY UPDATE name = name;
+
+-- Örnek ayar ekleme
+INSERT INTO settings (site_name, site_description, admin_email)
+VALUES ('My Website', 'Bu benim web sitem.', 'admin@test.com')
+ON DUPLICATE KEY UPDATE site_name = site_name;
+
+-- Örnek medya ekleme
+INSERT INTO media (file_name, file_path)
+VALUES ('example.jpg', '/uploads/example.jpg')
+ON DUPLICATE KEY UPDATE file_name = file_name;
+
