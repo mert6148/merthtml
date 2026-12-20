@@ -1,13 +1,54 @@
-const { spawn } = require('node:child_process');
+const { cache } = require('react');
 
-const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-const install = spawn(npmCommand, ['install'], {
-    stdio: 'inherit',
-    shell: process.platform === 'win32',
-});
+const spawn = require('child_process').spawn;
+const exec = require('child_process').exec;
 
-export default install;
+function runCommand(command, args, callback) {
+    const child = spawn(command, args);
 
-setTimeout(() => {
-    console.log('Installation completed. You can now run the application.');
-}, 1000);
+    let output = '';
+    let errorOutput = '';
+
+    child.stdout.on('data', (data) => {
+        output += data.toString();
+    });
+
+    child.stderr.on('data', (data) => {
+        errorOutput += data.toString();
+    });
+
+    child.on('close', (code) => {
+        if (code === 0) {
+            callback(null, output);
+        } else {
+            callback(new Error(`Command failed with exit code ${code}: ${errorOutput}`));
+        }
+    });
+}
+
+function getCommandOutput(command, args, callback) {
+    exec(`${command} ${args.join(' ')}`, (error, stdout, stderr) => {
+        if (error) {
+            callback(error, null);
+        } else if (stderr) {
+            callback(null, stdout);
+        }
+    });
+}
+
+function getCommandOutputAsync(command, args) {
+    return new Promise((resolve, reject) => {
+        exec(`${command} ${args.join(' ')}`, (error, stdout, stderr) => {
+            if (error) {
+                reject(error);
+            } else if (stderr) {
+                resolve(stdout);
+            }
+        });
+    });
+}
+
+module.exports = {
+    runCommand,
+    getCommandOutput
+};
