@@ -1,29 +1,42 @@
-import optparse
-import re
 import statistics
-from typing import List, Tuple
+import unittest
+from typing import Sequence
 
-class TestCase:
-  def __init__(self, name: str, input_data: List[int], expected_output: int):
-    self.name = name
-    self.input_data = input_data
-    self.expected_output = expected_output
-  def run(self) -> Tuple[bool, int]:
-    result = statistics.median(self.input_data)
-    return result == self.expected_output, result
-  def __str__(self) -> str:
-    import re
-    return f"TestCase(name={self.name}, input_data={self.input_data}, expected_output={self.expected_output})"
 
-class TestSuite:
-  def __init__(self):
-    self.test_cases: List[TestCase] = []
-  def add_test_case(self, test_case: TestCase):
-    self.test_cases.append(test_case)
-  def run(self):
-    for test_case in self.test_cases:
-      passed, result = test_case.run()
-      if passed:
-        print(f"Test '{test_case.name}' passed.")
-      else:
-        print(f"Test '{test_case.name}' failed. Expected {test_case.expected_output}, got {result}.")
+def median(values: Sequence[int]) -> int | float:
+    if not values:
+        raise ValueError("values must not be empty")
+    if not all(isinstance(value, int) and not isinstance(value, bool) for value in values):
+        raise TypeError("values must contain only integers")
+    return statistics.median(values)
+
+
+class MedianTests(unittest.TestCase):
+    def test_odd_number_of_values(self) -> None:
+        self.assertEqual(median([7, 1, 5, 3, 9]), 5)
+
+    def test_even_number_of_values(self) -> None:
+        self.assertEqual(median([1, 2, 3, 4]), 2.5)
+
+    def test_single_value(self) -> None:
+        self.assertEqual(median([42]), 42)
+
+    def test_empty_values_raise(self) -> None:
+        with self.assertRaisesRegex(ValueError, "must not be empty"):
+            median([])
+
+    def test_non_integer_value_raises(self) -> None:
+        with self.assertRaisesRegex(TypeError, "only integers"):
+            median([1, 2.5, 3])  # type: ignore[list-item]
+
+
+def run_tests() -> unittest.TextTestResult:
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(MedianTests)
+    return unittest.TextTestRunner(verbosity=2).run(suite)
+
+
+if __name__ == "__main__":
+    # Python komut bloğu:
+    # python tests/tests.py
+    result = run_tests()
+    raise SystemExit(0 if result.wasSuccessful() else 1)
