@@ -21,4 +21,13 @@ class Database:
 
     def __del__(self):
         self.cursor.close()
-        self.connection.close() 
+        self.connection.close()
+
+class UserDatabase(Database):
+    def get_user_by_username(self, username):
+        query = "SELECT * FROM users WHERE username = %s"
+        return self.fetch_one(query, (username,))
+
+    def create_user(self, username, password_hash):
+        query = "INSERT INTO users (username, password_hash) VALUES (%s, %s)"
+        return self.execute(query, (username, password_hash))
