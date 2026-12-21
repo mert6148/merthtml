@@ -1,54 +1,114 @@
-const { cache } = require('react');
+'use strict';
 
-const spawn = require('child_process').spawn;
-const exec = require('child_process').exec;
+const { spawn } = require('child_process');
+const { randomUUID } = require('crypto');
 
-function runCommand(command, args, callback) {
-    const child = spawn(command, args);
+const activeCommands = new Map();
 
-    let output = '';
-    let errorOutput = '';
+function runCommand(command, args = [], options = {}) {
+    if (typeof command !== 'string' || command.trim() === '') {
+        throw new TypeError('command must be a non-empty string');
+    }
+    if (!Array.isArray(args) || args.some(argument => typeof argument !== 'string')) {
+        throw new TypeError('args must be an array of strings');
+    }
 
-    child.stdout.on('data', (data) => {
-        output += data.toString();
-    });
-
-    child.stderr.on('data', (data) => {
-        errorOutput += data.toString();
-    });
-
-    child.on('close', (code) => {
-        if (code === 0) {
-            callback(null, output);
-        } else {
-            callback(new Error(`Command failed with exit code ${code}: ${errorOutput}`));
-        }
-    });
-}
-
-function getCommandOutput(command, args, callback) {
-    exec(`${command} ${args.join(' ')}`, (error, stdout, stderr) => {
-        if (error) {
-            callback(error, null);
-        } else if (stderr) {
-            callback(null, stdout);
-        }
-    });
-}
-
-function getCommandOutputAsync(command, args) {
     return new Promise((resolve, reject) => {
-        exec(`${command} ${args.join(' ')}`, (error, stdout, stderr) => {
-            if (error) {
-                reject(error);
-            } else if (stderr) {
-                resolve(stdout);
-            }
+        const runId = options.id || randomUUID();
+        const child = spawn(command, args, {
+            cwd: options.cwd,
+            env: options.env ? { ...process.env, ...options.env } : process.env,
+            shell: Boolean(options.shell),
+            windowsHide: true,
         });
+
+        let stdout = '';
+        let stderr = '';
+        let settled = false;
+
+        activeCommands.set(runId, child);
+        child.stdout?.on('data', chunk => {
+            stdout += chunk.toString();
+            options.onStdout?.(chunk.toString());
+        });
+        child.stderr?.on('data', chunk => {
+            stderr += chunk.toString();
+            options.onStderr?.(chunk.toString());
+        });
+
+        const finish = (error, code, signal) => {
+            if (settled) return;
+            settled = true;
+            activeCommands.delete(runId);
+            if (error) {
+                reject(Object.assign(error, { runId, stdout, stderr }));
+                return;
+            }
+            if (code !== 0) {
+                const commandError = new Error(
+                    `Command failed with exit code ${code}${signal ? ` (${signal})` : ''}: ${stderr.trim()}`
+                );
+                Object.assign(commandError, { runId, code, signal, stdout, stderr });
+                reject(commandError);
+                return;
+            }
+            resolve({ runId, code, signal, stdout, stderr });
+        };
+
+        child.once('error', error => finish(error));
+        child.once('close', (code, signal) => finish(null, code, signal));
     });
+}
+
+function getCommandOutput(command, args = [], options = {}) {
+    return runCommand(command, args, options).then(result => result.stdout);
+}
+
+const commandCache = new Map();
+
+async function getCommandOutputCached(command, args = [], options = {}) {
+    if (options.refresh) {
+        commandCache.delete(`${command}\0${JSON.stringify(args)}`);
+    }
+
+    const key = `${command}\0${JSON.stringify(args)}`;
+    if (!commandCache.has(key)) {
+        commandCache.set(key, getCommandOutput(command, args, options));
+    }
+    return commandCache.get(key);
+}
+
+function cancelCommand(runId) {
+    const child = activeCommands.get(runId);
+    if (!child) return false;
+    return child.kill();
+}
+
+function clearCommandCache() {
+    commandCache.clear();
+}
+
+async function main() {
+    try {
+        const result = await runCommand(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['install'], {
+            onStdout: output => process.stdout.write(output),
+            onStderr: output => process.stderr.write(output),
+        });
+        process.stdout.write(result.stdout);
+    } catch (error) {
+        process.stderr.write(`${error.message}\n`);
+        process.exitCode = error.code || 1;
+    }
+}
+
+if (require.main === module) {
+    main();
 }
 
 module.exports = {
     runCommand,
-    getCommandOutput
+    getCommandOutput,
+    getCommandOutputCached,
+    cancelCommand,
+    clearCommandCache,
 };
