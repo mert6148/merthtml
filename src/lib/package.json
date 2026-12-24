@@ -1,0 +1,28 @@
+{
+  "name": "merthtml-library",
+  "version": "0.1.0",
+  "description": "JavaScript helper library for the merthtml project",
+  "private": true,
+  "type": "commonjs",
+  "main": "./main.js",
+  "exports": {
+    ".": "./main.js"
+  },
+  "files": [
+    "main.js",
+    "index.js",
+    "dist/"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check main.js && node --check index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "keywords": [
+    "merthtml",
+    "utilities"
+  ]
+}

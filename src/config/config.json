@@ -1,0 +1,45 @@
+{
+  "$schema": "./config.schema.json",
+  "app": {
+    "name": "merthtml",
+    "environment": "development",
+    "baseUrl": "http://localhost",
+    "locale": "tr",
+    "timezone": "Europe/Istanbul",
+    "debug": true
+  },
+  "database": {
+    "driver": "mysql",
+    "host": "localhost",
+    "port": 3306,
+    "name": "website_db",
+    "user": "root",
+    "passwordEnvironmentVariable": "DB_PASSWORD",
+    "charset": "utf8mb4"
+  },
+  "security": {
+    "session": {
+      "cookieName": "nexa_session",
+      "lifetimeSeconds": 0,
+      "secure": false,
+      "httpOnly": true,
+      "sameSite": "Lax"
+    },
+    "headers": {
+      "contentTypeOptions": "nosniff",
+      "frameOptions": "DENY",
+      "referrerPolicy": "strict-origin-when-cross-origin"
+    }
+  },
+  "mail": {
+    "host": "smtp.gmail.com",
+    "port": 587,
+    "encryption": "tls",
+    "usernameEnvironmentVariable": "SMTP_USER",
+    "passwordEnvironmentVariable": "SMTP_PASS"
+  },
+  "azureDns": {
+    "subscriptionIdEnvironmentVariable": "AZURE_SUBSCRIPTION_ID",
+    "credential": "DefaultAzureCredential"
+  }
+}
