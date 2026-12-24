@@ -1,14 +1,8 @@
 {
   "name": "merthtml",
   "packageManager": "yarn@4.19.0",
-  "dependencies": {
-    "bootstrap": "^6.0.0-alpha.2",
-    "express": "^5.3.0",
-    "got": "^16.3.2",
-    "ky": "^2.3.0"
-  },
-  "devDependencies": {
-    "@testing-library/dom": "^10.4.2",
-    "@testing-library/react": "^16.3.3"
-  }
+  "private": true,
+  "workspaces": [
+    "package/*"
+  ]
 }

@@ -100,4 +100,3 @@ ON DUPLICATE KEY UPDATE site_name = site_name;
 INSERT INTO media (file_name, file_path)
 VALUES ('example.jpg', '/uploads/example.jpg')
 ON DUPLICATE KEY UPDATE file_name = file_name;
-

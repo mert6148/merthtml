@@ -1,5 +1,7 @@
 {
     "require": {
-        "twbs/bootstrap": "6.0.0-alpha.2"
+        "twbs/bootstrap": "6.0.0-alpha.2",
+        "phpmailer/phpmailer": "^7.5",
+        "carbonorm/carbonphp": "^6.3"
     }
 }
