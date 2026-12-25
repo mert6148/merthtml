@@ -1,89 +1,169 @@
-# Modern Web Sitesi Projesi
+# Merthtml / Nexa
 
-Bu proje, modern bir web sitesi ve yönetim paneli içeren full-stack bir web uygulamasıdır.
+Merthtml, Nexa marka kimliğini kullanan birden fazla HTML/CSS/JavaScript deneyimi, PHP oturum ve kullanıcı altyapısı, Python yardımcıları, Rust kitaplığı, Blade şablonları ve ayrı dokümantasyon kaynaklarını içeren karma proje deposudur. Projede tek bir bütünleşik framework yerine kök statik sayfalar, `public/` alt yapıları, `resources/` üretim kaynakları, Blade görünümleri, PHP/Python modülleri ve vendor/dokümantasyon klasörleri birlikte bulunur.
 
-## 🚀 Özellikler
+> Bu depo parçalı ve çoklu teknolojili bir yapıya sahiptir. Bir alanı çalıştırmadan önce ilgili alt klasörün veya kök dosyanın gereksinimlerini okuyun.
 
-- Responsive tasarım
-- Modern admin dashboard
-- Animasyonlu UI bileşenleri
-- Kullanıcı yönetimi
-- İstatistik ve analitik panelleri
-- Güvenli oturum yönetimi
+## Öne çıkan alanlar
 
-## 🛠️ Teknolojiler
+- Responsive Nexa kurumsal site; kök HTML dosyaları ve `public/frontend/`.
+- Kök admin dashboard: `admin.html`, `admin.css` ve `admin.js`.
+- PHP oturum/giriş/kayıt ve admin API uçları: `auth/`.
+- MySQL kullanıcı ve içerik şemaları: `database.sql` ve diğer SQL dosyaları.
+- HTML, Blade ve Hugo kaynakları: `resources/`, `public/`, `docs/`.
+- Python testleri, Azure DNS yardımcı betiği ve Nexa CLI: `tests/`, `dns.py`, `nexacli.py`.
+- Rust yardımcı kütüphanesi ve package sürüm konfigürasyonu: `Cargo.toml`, `src/lib/`, `package/package.rs`.
+- JavaScript ve Node yardımcıları: kök `main.js`, `script.js` ve `src/lib/`.
+- npm/Yarn workspace paket alanı: `package/`, kök `package.json`, `yarn.lock`.
 
-- HTML5 & CSS3
-- JavaScript (ES6+)
-- Bootstrap 5
-- Chart.js
-- PHP
-- MySQL
-- Python Venv
-- Bootstrap Node Modules
+## Teknolojiler
 
-## 📁 Proje Yapısı
+| Alan | Kullanılan teknolojiler |
+| --- | --- |
+| Ön yüz | HTML5, CSS3, JavaScript, responsive tasarım |
+| Admin | Bağımsız canvas grafikleri ve kök HTML/CSS/JS dashboard |
+| Sunucu tarafı | PHP, PDO, MySQL/MariaDB |
+| Backend/Python | Python modülleri, Azure Identity/DNS SDK yardımcıları |
+| Rust | Rust 2021 kütüphanesi |
+| Blade/Laravel kaynakları | Blade şablonları; proje kökünde ayrı Laravel uygulaması bulunmamaktadır |
+| Paketler | npm/Yarn workspace; repo içinde çeşitli vendor ve bağımlılık ağacı |
+| Dokümantasyon | `docs/` altında Hugo tabanlı Docker Docs ağacı ve statik Nexa dokümantasyon dosyaları |
 
+## Proje yapısı
+
+```text
+.
+├── auth/                    PHP oturum, giriş/kayıt ve API uçları
+├── public/
+│   ├── frontend/            Public frontend sayfa ve varlıkları
+│   └── backend/             Ayrı backend/admin HTML kaynakları
+├── resources/
+│   ├── view/                Blade layout ve sayfalar
+│   ├── index.html           Üretim kaynak HTML’i
+│   └── *.html/css/js        Statik kaynak kopyaları
+├── docs/                    Docker Docs/Hugo ağacı ve Nexa docs
+├── package/                 npm workspace paketleri ve package Rust config’i
+├── src/
+│   ├── auth/                Python/PHP auth kaynakları
+│   ├── lib/                 JavaScript ve Rust kütüphane kaynakları
+│   ├── config/              JSON/PHP yapılandırma kaynakları
+│   └── yaml/                Docker/Compose ve veritabanı örnekleri
+├── tests/                   Python ve diğer test kaynakları
+├── admin.html               Kök admin dashboard
+├── index.html               Kök statik ana sayfa
+├── database.sql             Ana MySQL şeması
+├── dns.py                   Azure DNS yardımcı CLI
+├── nexacli.py               NexaDB istemci CLI
+├── main.js                  Node komut çalıştırma/cache yardımcıları
+└── Cargo.toml               Rust kütüphane tanımı
 ```
 
-## 📝 Kurulum
+## Yerel statik önizleme
 
-1. Repoyu klonlayın:
+PHP sunucusu kök dosyaları ve PHP uç noktalarını birlikte sunmak için:
 
-## 📝 Kullanım
+```powershell
+php -S 127.0.0.1:8000
+```
 
-### Admin Panel
+Örnek adresler:
 
-1. `/admin` dizinine gidin
-2. Giriş yapın:
-   - Kullanıcı adı: `admin@example.com`
-   - Şifre: `admin123`
-3. Dashboard'a erişin
+- Ana sayfa: `http://127.0.0.1:8000/index.html`
+- Admin dashboard: `http://127.0.0.1:8000/admin.html#dashboard`
+- Nexa dokümantasyon: `http://127.0.0.1:8000/docs/index.html`
 
-### Tema Geliştirme
+PHP uç noktaları için MySQL ve PDO MySQL etkin olmalıdır.
 
-1. `/public/tema` dizininde yeni bir klasör oluşturun
-2. Gerekli dosyaları ekleyin:
-   - index.html
-   - style.css
-   - script.js
-3. Ana temaya bağlayın
+## Veritabanı
 
-## 🔒 Güvenlik
+Ana şemayı içe aktarın:
 
-- XSS koruması
-- CSRF token doğrulaması
-- SQL injection koruması
-- Güvenli şifre hashleme
-- Rate limiting
+```shell
+mysql -u root -p < database.sql
+```
 
-## 🤝 Katkıda Bulunma
+Varsayılan isim/ayarlar proje koduna göre `website_db`, `localhost`, `root` ve boş parola değerlerini kullanabilir. Gerçek parola ve ortam bilgilerini kaynak koda yazmayın; `.env.example` dosyasını `.env` olarak kopyalayıp yerelde doldurun.
 
-1. Fork edin
-2. Feature branch oluşturun (`git checkout -b feature/amazing-feature`)
-3. Commit edin (`git commit -m 'feat: Add amazing feature'`)
-4. Push edin (`git push origin feature/amazing-feature`)
-5. Pull Request açın
+PHP `auth/config.php`, Python ve DNS modüllerinin desteklediği ortam değişkenleri:
 
-## 📄 Lisans
+- `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`
+- `JWT_SECRET_KEY`
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`
+- `AZURE_SUBSCRIPTION_ID`
 
-Bu proje MIT lisansı altında lisanslanmıştır. Detaylar için [LICENSE](LICENSE) dosyasına bakın.
+PHP ve Python süreçlerinin `.env` dosyasını otomatik yükleyip yüklemediğini kullandığınız runtime’a göre doğrulayın; aksi halde değişkenleri sunucu sürecinde tanımlayın.
 
-## 👥 Yazarlar
+## Node ve paketler
 
-- **Mert Doğanay** - *İlk Geliştirici* - [GitHub](https://github.com/mert6148)
+```powershell
+npm install
+npm run build:site-css
+```
 
-## 🙏 Teşekkürler
+Projede kök Yarn 4, kök npm lock ve `package/` altında workspace manifestleri birlikte bulunur. Yeni bir kurulumda hangi paket yöneticisinin kullanılacağını tek bir alan belirlemelidir. Mevcut parceli bozmadan önce:
 
-- Bootstrap ekibine
-- Chart.js geliştiricilerine
-- Tüm katkıda bulunanlara
+```powershell
+corepack yarn install
+```
 
-## 📞 İletişim
+veya:
 
-Ad: Mert Doğanay
-Gmail: mertdoganay437@gmail.com, mertdoganay034gmail.com
-Tel: +905334727561
+```powershell
+npm install
+```
 
+çalıştırılabilir. `package/node_modules/` özel workspace alanıdır ve normalde sürüm kontrolüne eklenmez.
 
-Proje Linki: [https://github.com/mert6148/merthtml.git](https://github.com/mert6148/merthtml.git)
+## Python
+
+Ortak Python testleri:
+
+```powershell
+python tests\tests.py
+python -m unittest discover -s tests -p "tests.py" -v
+```
+
+Azure DNS SDK paketlerini kurmak için:
+
+```powershell
+python -m pip install -r requirements-dns.txt
+```
+
+Nexa CLI’nin gerçek istemcisi için `nexaclient` modülü ayrıca kurulu olmalıdır:
+
+```powershell
+python nexacli.py --help
+```
+
+## Rust
+
+Rust kütüphanesi için crate girişini `Cargo.toml` aracılığıyla derleyin:
+
+```powershell
+cargo test
+```
+
+Windows ortamında tam bağlantı için Visual Studio C++ Build Tools/MSVC `link.exe` kurulmalı veya uyumlu GNU toolchain kullanılmalıdır.
+
+## Güvenlik
+
+- Gerçek erişim anahtarlarını, şifreleri ve `.env` dosyalarını Git’e eklemeyin.
+- PHP oturumları için CSRF, HttpOnly/SameSite çerezi, oturum yeniden üretimi ve sunucu tarafı doğrulama kullanın.
+- İstemci tarafı kontrol tek başına yetmez; yetki ve veri doğrulamasını sunucu uçlarında yapın.
+- Dosya veya dış sisteme DNS değişikliği gibi yönetim işlemlerini yetkisiz kullanıcıya açmayın.
+- Üretim ortamında HTTPS ve güvenli çerez ayarlarını etkinleştirin.
+
+## Notlar
+
+- Depo çoklu, bağımsız ve parçalı kaynaklar içerir; kök statik site, `public/`, `resources/` ve `docs/` aynı proje adı altında ayrı dağıtım yaklaşımları olabilir.
+- Bazı dosyalar demo/veri örnekleri veya üçüncü parti vendor ağaçlarıdır; üretime almadan önce hangi ağacın aktif olduğunu ve yolları/manifestleri eşleştirin.
+- `admin.html` kök dashboard demo verileriyle çalışır; gerçek PHP kullanıcı verisi için `auth/api.php` entegrasyonu ayrıca yapılmalıdır.
+- Çalışan uygulama için bağımlılıklar, veritabanı, environment yükleyici ve aktif sayfa yolu açıkça seçilmelidir.
+
+## İletişim
+
+- Ad: Mert Doğanay
+- GitHub: https://github.com/mert6148
+- E-posta: mertdoganay437@gmail.com
+- Telefon: +90 533 472 7561
+- Repository: https://github.com/mert6148/merthtml.git
