@@ -26,6 +26,14 @@ class DnsConfigurationError(ValueError):
     """Raised when DNS configuration or record data is invalid."""
 
 
+try:
+    from azure.core.exceptions import AzureError
+except (ImportError, OSError, PermissionError):
+    CLI_ERRORS = (DnsConfigurationError, RuntimeError, OSError)
+else:
+    CLI_ERRORS = (DnsConfigurationError, RuntimeError, OSError, AzureError)
+
+
 def _normalize_domain(value: str, field_name: str) -> str:
     if not isinstance(value, str):
         raise DnsConfigurationError(f"{field_name} must be a string.")
@@ -434,7 +442,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 args.record_type,
                 apply=args.apply,
             )
-    except (DnsConfigurationError, ValueError, RuntimeError) as exc:
+    except CLI_ERRORS as exc:
         print(f"DNS error: {exc}", file=sys.stderr)
         return 2
 
