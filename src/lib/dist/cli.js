@@ -8,3 +8,9 @@ exports.cli
   .version(version)
   .description('merthtml CLI')
   .action(run);
+
+class Command {
+  execute(command = null) {
+    debugger;
+  }
+}
