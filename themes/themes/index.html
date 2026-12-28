@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nexa site temalarını inceleyin ve önizleyin.">
+  <title>Nexa | Tema Galerisi</title>
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <header class="theme-header">
+    <a class="theme-brand" href="../index.html" aria-label="Nexa ana sayfa">
+      <span aria-hidden="true">N</span>
+      Nexa Temaları
+    </a>
+    <a class="back-link" href="../index.html">← Siteye dön</a>
+  </header>
+
+  <main>
+    <section class="theme-hero">
+      <div>
+        <p class="theme-kicker">TEMA MAĞAZASI</p>
+        <h1>İçeriğinizi doğru <em>havalada</em> sunun.</h1>
+        <p>Kurumsal, sade ve odaklı tasarım seçeneklerini inceleyin; siteniz için uygun bir görsel dil seçin.</p>
+      </div>
+    </section>
+
+    <section class="theme-toolbar" aria-label="Tema filtreleri">
+      <h2>Temalar</h2>
+      <div class="filter-list" role="list">
+        <button class="active" type="button" data-theme-filter="all" aria-pressed="true">Tümü</button>
+        <button type="button" data-theme-filter="corporate" aria-pressed="false">Kurumsal</button>
+        <button type="button" data-theme-filter="minimal" aria-pressed="false">Minimal</button>
+      </div>
+    </section>
+
+    <section class="theme-grid" aria-live="polite">
+      <article class="theme-card" data-theme-category="corporate">
+        <div class="theme-preview corporate-preview">
+          <div class="preview-browser">
+            <div class="preview-bar"><i></i><i></i><i></i></div>
+            <div class="preview-layout">
+              <span class="preview-nav"></span>
+              <div class="preview-copy"><b></b><i></i><i></i><button tabindex="-1">Keşfet</button></div>
+              <div class="preview-panel"></div>
+            </div>
+          </div>
+        </div>
+        <div class="theme-card-copy">
+          <div><p>KURUMSAL</p><h3>Nexa Studio</h3></div>
+          <button type="button" data-theme-name="Nexa Studio">Önizle <span aria-hidden="true">↗</span></button>
+        </div>
+      </article>
+
+      <article class="theme-card" data-theme-category="minimal">
+        <div class="theme-preview minimal-preview">
+          <div class="preview-browser">
+            <div class="preview-bar"><i></i><i></i><i></i></div>
+            <div class="minimal-layout">
+              <span class="preview-nav"></span>
+              <div class="minimal-title"></div>
+              <div class="minimal-columns"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="theme-card-copy">
+          <div><p>MİNİMAL</p><h3>Quiet Form</h3></div>
+          <button type="button" data-theme-name="Quiet Form">Önizle <span aria-hidden="true">↗</span></button>
+        </div>
+      </article>
+
+      <article class="theme-card" data-theme-category="corporate">
+        <div class="theme-preview editorial-preview">
+          <div class="preview-browser">
+            <div class="preview-bar"><i></i><i></i><i></i></div>
+            <div class="editorial-layout">
+              <span class="preview-nav"></span>
+              <div class="editorial-title"></div>
+              <div class="editorial-grid"><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="theme-card-copy">
+          <div><p>KURUMSAL</p><h3>Field Journal</h3></div>
+          <button type="button" data-theme-name="Field Journal">Önizle <span aria-hidden="true">↗</span></button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <dialog class="theme-dialog" id="themeDialog">
+    <button class="dialog-close" type="button" aria-label="Önizlemeyi kapat">×</button>
+    <p>Tema önizleme</p>
+    <h2 id="themeDialogTitle">Tema</h2>
+    <div class="dialog-preview" aria-hidden="true">
+      <div class="dialog-preview-nav"></div>
+      <div class="dialog-preview-hero"></div>
+    </div>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
