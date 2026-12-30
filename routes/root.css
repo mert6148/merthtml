@@ -1,0 +1,6 @@
+/* Legacy route stylesheet. Use routes/css/root.css for API UI styling. */
+@import url("css/root.css");
+
+*{
+  box-sizing: border-box;
+}
