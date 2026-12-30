@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6faca30ddb1fc5a38d8236e524273e3f",
+    "content-hash": "1f826a05ac3b2cccec6490a896009e23",
     "packages": [
         {
             "name": "carbonorm/carbonphp",
